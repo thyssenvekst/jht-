@@ -16,11 +16,10 @@ Dann `http://localhost:8000` öffnen. (Seiten verlinken Ordner wie `work/`, desh
 | Pfad | Inhalt |
 |---|---|
 | `/` | Intro (beim ersten Aufruf und beim Neuladen der Startseite, nicht bei Navigation innerhalb der Website; überspringbar per Klick, Taste, Scrollen oder Wischen), Hero mit Name und Porträt-Platzhalter, Haltung, Selected Work, About, Leistungen, Arbeitsweise, Kontakt |
-| `/work/` | Projektindex mit Bildvorschau am Cursor, Projekttafeln |
-| `/work/fbc/`, `/work/pimperl/`, `/work/uta-di-simone/` | Case Studies (gleiches Grundlayout) |
+| `/work/neomentric/` | Referenz Neomentric (abgeschlossenes Projekt, echte Screenshots von neomentric.com vom 30.11.2026) |
 | `/about/`, `/services/`, `/contact/` | Über mich, Leistungen mit Ablauf, Kontakt mit Formular (Platzhalter) |
 | `/impressum/`, `/datenschutz/`, `/404.html` | Platzhalter bzw. Fehlerseite |
-| `/projects/fbc/`, `/projects/pimperl/`, `/projects/uta-di-simone/` | Vollständige Demos der Redesign-Konzepte |
+| `/projects/…`, `/work/fbc/` usw. | Redesign-Konzepte: lokal vorhanden, nicht veröffentlicht (`SHOW_WORK = False`) |
 
 ## Bearbeiten
 

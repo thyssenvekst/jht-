@@ -2,5 +2,8 @@
 * [0-9].*
 # Projekte vorübergehend nicht veröffentlicht (bleiben lokal erhalten, siehe SHOW_WORK in _werkzeuge/build.py)
 projects/
-work/
-assets/img/work/
+work/*
+!work/neomentric/
+assets/img/work/fbc-*
+assets/img/work/pimperl-*
+assets/img/work/uta-*

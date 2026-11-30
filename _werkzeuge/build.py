@@ -17,7 +17,26 @@ YEAR = "2026"
 # Demo-Links aus. Die Dateien (projects/, work/, assets/img/work/) bleiben im Projektordner erhalten.
 SHOW_WORK = False
 
-NAV = [("", "Home")] + ([("work/", "Work")] if SHOW_WORK else []) + [("about/", "About"), ("services/", "Services"), ("contact/", "Contact")]
+NAV = [("", "Home"), ("work/" if SHOW_WORK else "work/neomentric/", "Work"), ("about/", "About"), ("services/", "Services"), ("contact/", "Contact")]
+
+# Einzige echte, abgeschlossene Referenz (Fakten aus dem Build neomentric-neu-v10 und der Live-Seite, Stand 30.11.2026)
+NEO = {
+    "slug": "neomentric", "img": "neomentric", "no": "01", "name": "Neomentric", "url": "https://neomentric.com/",
+    "sector": "Training und Coaching", "place": "München", "short": "Training und Coaching · München",
+    "lead": "Ein neuer Webauftritt für neomentric aus München – Spezialisten für Personal- und Organisationsentwicklung, Change-Management und gesundes Arbeiten. Die Website ist fertig und unter neomentric.com online.",
+    "intro": "Die Seite stellt Themen, Services, Coaching-Angebote und das Team übersichtlich vor und führt Besucher ohne Umwege zum Kontakt oder zur Online-Terminbuchung.",
+    "ideas": [
+        ("Klare Themenstruktur", "Drei Schwerpunkte – Gesundes Arbeiten, Change-Management und Personalentwicklung – mit eigenen Unterseiten, dazu Coaching, Services, Team und News."),
+        ("Ruhige, markentreue Gestaltung", "Das Rot der Marke als Akzent, Dosis für Überschriften und PT Sans für Text. Großzügige Bildflächen und klare Abschnitte führen durch die Seite."),
+        ("Schlanke Technik", "Statisches HTML und CSS ohne Framework und ohne Baukasten. Nur wenige Zeilen JavaScript für Menü und Einblendungen."),
+        ("Schnelle Ladezeiten", "Schriften liegen auf dem eigenen Server, Bilder sind als WebP optimiert. Es gibt kein Tracking und keine Analyse-Dienste von Drittanbietern."),
+        ("SEO-Grundlagen", "Eigene Seitentitel und Beschreibungen, strukturierte Daten nach schema.org, Sitemap und robots.txt."),
+        ("Mobil und buchbar", "Responsives Layout mit eigenem Menü für das Smartphone; Coaching-Termine lassen sich direkt online buchen."),
+    ],
+    "views": {"s1": "Startseite – Expertise", "s2": "Startseite – Services", "s3": "Startseite – Arbeitsweise",
+              "mobile": "Startseite, Smartphone", "full": "Startseite, vollständiger Verlauf"},
+    "full_h": 5146,
+}
 
 PROJECTS = [
     {
@@ -136,7 +155,7 @@ def header(current):
 </header>
 <div class="mnav" id="mnav">
   <nav aria-label="Hauptnavigation mobil"><ol>{''.join(mlinks)}</ol></nav>
-  <div class="mnav__foot t-label"><span>Independent Digital Designer</span>{MAIL_LINK}</div>
+  <div class="mnav__foot t-label"><span>Webdesign aus München</span>{MAIL_LINK}</div>
 </div>"""
 
 
@@ -144,28 +163,28 @@ def footer():
     nav = "".join(f'<li><a href="~/{h}">{l}</a></li>' for h, l in NAV)
     return f"""<footer class="ft" data-header="dark">
   <div class="ft__grid">
-    <div class="ft__id"><b>John-Henry Thyssen</b><span>Independent Digital Designer · Webdesign und Webentwicklung</span>{MAIL_LINK}</div>
+    <div class="ft__id"><b>John-Henry Thyssen</b><span>Webdesign und Webentwicklung aus München</span>{MAIL_LINK}</div>
     <nav class="ft__nav" aria-label="Fußnavigation"><ul>{nav}</ul></nav>
     <ul class="ft__legal"><li><a href="~/impressum/">Impressum</a></li><li><a href="~/datenschutz/">Datenschutz</a></li><li><a href="#top" data-no-pt>Nach oben ↑</a></li></ul>
   </div>
   <div class="ft__mark" aria-hidden="true"><span>J</span><span>H</span><span>T</span></div>
-  <div class="ft__base"><span>© {YEAR} John-Henry Thyssen</span><span>Independent Digital Designer</span></div>
+  <div class="ft__base"><span>© {YEAR} John-Henry Thyssen</span><span>Schnell. Sicher. Stylisch.</span></div>
 </footer>"""
 
 
 def close_section(idx="Kontakt"):
     return f"""<section class="close wrap" aria-labelledby="close-h">
-  <div class="sec-head"><p class="sec-head__idx t-label">{idx}</p><p class="sec-head__aside t-label mute">Erstgespräch</p></div>
+  <div class="sec-head"><p class="sec-head__idx t-label">{idx}</p><p class="sec-head__aside t-label mute">Erstgespräch in München</p></div>
   <h2 class="close__title" id="close-h"><a href="~/contact/"><span data-split>Neues</span> <span class="nw"><span data-split>Projekt?</span><span class="arr" aria-hidden="true">{NE}</span></span></a></h2>
   <div class="close__grid">
-    <p class="t-lead" data-reveal>Erzählen Sie mir von Ihrem Vorhaben. Das erste Gespräch ist unverbindlich.</p>
+    <p class="t-lead" data-reveal>Erzählen Sie mir von Ihrem Vorhaben. Das erste Gespräch ist unverbindlich – gern auch persönlich in München.</p>
     <div class="close__mail" data-reveal><span class="t-label">E-Mail</span>{MAIL_LINK}</div>
     <div class="close__cta" data-reveal><a class="btn" href="~/contact/">Projekt anfragen <span class="arr" aria-hidden="true">→</span></a></div>
   </div>
 </section>"""
 
 
-def page(path, title, desc, body, current=None, intro=False, cls=""):
+def page(path, title, desc, body, current=None, intro=False, cls="", jsonld=""):
     depth = path.count("/")
     prefix = "../" * depth
     doc = f"""<!doctype html>
@@ -186,7 +205,7 @@ def page(path, title, desc, body, current=None, intro=False, cls=""):
 <link rel="preload" href="~/assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="~/assets/css/site.css">
 {HEAD_SCRIPT}
-</head>
+{jsonld}</head>
 <body{(' class="' + cls + '"') if cls else ''}>
 {header(current)}
 <main id="inhalt">
@@ -212,139 +231,128 @@ def chars(word):
 
 # ---------------------------------------------------------------- Startseite
 def build_home():
-    p1, p2, p3 = PROJECTS
-    k = lambda n: f"{(n if SHOW_WORK else n - 1):02d}"
-    work_meta = '<p><a href="#work" data-no-pt>Selected Work ↓</a></p>' if SHOW_WORK else ""
-    work_open, work_close = ("", "") if SHOW_WORK else ("<!--WORK-->", "<!--/WORK-->")
-    hero_index_block = ""
-    hero_index = "".join(
-        f'<li><a href="~/work/{p["slug"]}/"><span>{p["no"]}</span>{E(p["name"])}</a></li>' for p in PROJECTS)
-    if SHOW_WORK:
-        hero_index_block = f'  <div class="hero__index"><p class="t-label">Selected Work</p><ul>{hero_index}</ul></div>\n'
-    principles = [
-        ("01", "Klarheit vor Effekt", "Erst Struktur und Inhalt, dann Gestaltung. Besucher sollen sofort verstehen, worum es geht und wie es weitergeht."),
-        ("02", "Eine eigene Form", "Typografie, Bildsprache und Bewegung entstehen für jedes Projekt neu – nicht aus einer Vorlage."),
-        ("03", "Gestaltung und Code", "Ich setze selbst um, was ich gestalte. So funktioniert die Website im Browser genau so, wie sie gedacht ist."),
+    p = NEO
+    local = [
+        ("01", "Vor Ort in München", "Ich arbeite in München und kenne die Region und ihre Unternehmen. Wenn Sie möchten, treffen wir uns persönlich – bei Ihnen oder in der Stadt."),
+        ("02", "Ein direkter Ansprechpartner", "Keine Agentur mit wechselnden Zuständigen, kein Ticketsystem. Sie sprechen von Anfang bis Ende mit mir."),
+        ("03", "Auch nach dem Launch da", "Ich begleite Ihr Projekt von der ersten Idee bis zur Veröffentlichung – und bin danach erreichbar, wenn Sie mich brauchen."),
     ]
-    pr = "".join(f'<li data-reveal><span class="t-label">{n}</span><h3>{t}</h3><p>{d}</p></li>' for n, t, d in principles)
+    pr_local = "".join(f'<li data-reveal><span class="t-label">{n}</span><h3>{t}</h3><p>{d}</p></li>' for n, t, d in local)
+    pr_promise = "".join(f'<li data-reveal><span class="t-label">{n}</span><h3>{t}</h3><p>{d}</p></li>' for n, t, d, _ in PROMISE)
 
-    def cap(p):
-        return f"""<div class="wk__cap">
-        <span class="wk__no">{p['no']}</span>
-        <h3 class="wk__title"><a href="~/work/{p['slug']}/">{E(p['name'])}</a></h3>
-        <p class="wk__meta">{E(p['short'])}<br><span class="tag">Unabhängiges Redesign-Konzept</span></p>
-        <p class="wk__links"><a class="lnk" href="~/work/{p['slug']}/">Case Study <span class="arr" aria-hidden="true">→</span></a><a class="lnk" href="~/projects/{p['slug']}/" target="_blank" rel="noopener" data-cursor="open">Website ansehen <span class="arr arr--ne" aria-hidden="true">{NE}</span><span class="vh"> (öffnet in neuem Tab)</span></a></p>
-      </div>"""
+    hero_index_block = f'  <div class="hero__index"><p class="t-label">Referenz</p><ul><li><a href="~/work/{p["slug"]}/"><span>{p["no"]}</span>{E(p["name"])}</a></li></ul></div>\n'
 
-    works = f"""
+    work = f"""
     <article class="wk wk--stage" aria-labelledby="wk1">
-      <a class="wk__media" href="~/work/{p1['slug']}/" data-cursor="view" tabindex="-1" aria-hidden="true">
-        <div class="stage" data-stage>{hero_img(p1, 'Startseite des Konzepts für Finanz & Bau Concept')}</div>
-        <div class="wk__phone phone" data-speed="14">{img(p1['img'] + '-mobile-600.jpg', 'Startseite auf dem Smartphone', 600, 1298)}</div>
+      <a class="wk__media" href="~/work/{p['slug']}/" data-cursor="view" tabindex="-1" aria-hidden="true">
+        <div class="stage" data-stage>{hero_img(p, 'Startseite von neomentric.com')}</div>
+        <div class="wk__phone phone" data-speed="14">{img(p['img'] + '-mobile-600.jpg', 'neomentric.com auf dem Smartphone', 600, 1298)}</div>
       </a>
-      {cap(p1).replace('class="wk__title"', 'class="wk__title" id="wk1"')}
-    </article>
-    <article class="wk wk--scroll" aria-labelledby="wk2">
-      <div class="wk__body">
-        <a class="wk__media" href="~/work/{p2['slug']}/" data-cursor="view" tabindex="-1" aria-hidden="true">
-          <div class="win"><div class="win__bar"><span>projects/{p2['slug']}</span><span>Konzept</span></div>
-          <div class="win__view">{img(p2['img'] + '-full-1100.jpg', 'Startseite des Konzepts für Pimperl Bad & Design im Verlauf', 1100, 5200, attrs=' data-scrollpage')}</div></div>
-        </a>
-        <figure class="wk__detail" data-speed="10"><div class="detail">{img(p2['img'] + '-s1-1600.jpg', 'Abschnitt Bäder', 1600, 1000)}</div><figcaption class="t-label mute">Abschnitt Bäder</figcaption></figure>
+      <div class="wk__cap">
+        <span class="wk__no">{p['no']}</span>
+        <h3 class="wk__title" id="wk1"><a href="~/work/{p['slug']}/">{E(p['name'])}</a></h3>
+        <p class="wk__meta">{E(p['short'])}<br><span class="tag">Abgeschlossenes Projekt</span></p>
+        <p class="wk__links"><a class="lnk" href="~/work/{p['slug']}/">Case Study <span class="arr" aria-hidden="true">→</span></a><a class="lnk" href="{p['url']}" target="_blank" rel="noopener" data-cursor="open">neomentric.com <span class="arr arr--ne" aria-hidden="true">{NE}</span><span class="vh"> (öffnet in neuem Tab)</span></a></p>
       </div>
-      {cap(p2).replace('class="wk__title"', 'class="wk__title" id="wk2"')}
-    </article>
-    <article class="wk wk--trio" aria-labelledby="wk3">
-      <a class="wk__media" href="~/work/{p3['slug']}/" data-cursor="view" tabindex="-1" aria-hidden="true">
-        <figure class="trio__a phone" data-speed="12">{img(p3['img'] + '-mobile-600.jpg', 'Einstieg auf dem Smartphone', 600, 1298)}</figure>
-        <figure class="trio__b">{hero_img(p3, 'Einstieg des Konzepts für Uta Di Simone', sizes='(max-width: 760px) 80vw, 60vw')}</figure>
-        <figure class="trio__c" data-speed="-10">{img(p3['img'] + '-s1-1600.jpg', 'Projektstrom', 1600, 1000)}</figure>
-      </a>
-      {cap(p3).replace('class="wk__title"', 'class="wk__title" id="wk3"')}
     </article>"""
 
-    svc = [
-        ("01", "Web Design", "design", "Konzeption und Gestaltung individueller Websites.",
-         ["Individuelle Website-Konzeption", "Gestaltung und visuelle Ausarbeitung", "Typografie, Bildsprache und Farbwelt", "Nutzerführung und Seitenstruktur", "Individuelle digitale Auftritte"]),
-        ("02", "Web Development", "development", "Technische Umsetzung bis zur Veröffentlichung.",
-         ["Technische Umsetzung", "Responsive Entwicklung", "Funktionierende Interaktionen", "Optimierung und Qualitätssicherung", "Veröffentlichung der fertigen Website"]),
-    ]
     svc_rows = "".join(
         f"""<a class="svc__row" href="~/services/#{a}" data-reveal>
         <span class="svc__no">{n}</span><h3 class="svc__title">{t}</h3>
         <ol class="svc__list">{''.join(f'<li><span>0{i + 1}</span>{x}</li>' for i, x in enumerate(items))}</ol>
-        <p class="svc__intro">{intro}</p></a>""" for n, t, a, intro, items in svc)
-
-    steps = [
-        ("01", "Erstgespräch", "Wir sprechen über Ihr Vorhaben, Ihre Ziele und den Rahmen. Unverbindlich."),
-        ("02", "Konzept", "Struktur, Inhalte und Nutzerführung – bevor gestaltet wird."),
-        ("03", "Design", "Typografie, Bildsprache, Farbwelt und Layouts für alle Bildschirmgrößen."),
-        ("04", "Entwicklung & Launch", "Technische Umsetzung, Tests auf echten Geräten und Veröffentlichung."),
-    ]
-    steps_html = steps_list(steps)
+        <p class="svc__intro">{short}</p></a>""" for n, t, a, short, _, items in SERVICES)
 
     body = f"""
 <div class="intro">
   <div class="intro__mono" aria-hidden="true"><span><b>J</b></span><span><b>H</b></span><span><b>T</b></span></div>
-  <p class="intro__sub t-label" aria-hidden="true">Independent Digital Designer</p>
+  <p class="intro__sub t-label" aria-hidden="true">Webdesign aus München</p>
   <button class="intro__skip" type="button">Intro überspringen</button>
 </div>
 
 <section class="hero" aria-labelledby="name">
-  <div class="hero__meta t-label"><p>Independent Digital Designer</p><p>Webdesign und Webentwicklung</p>{work_meta}</div>
-  <h1 class="name" id="name" aria-label="John-Henry Thyssen"><span class="vh">John-Henry Thyssen</span><span class="nl nl-1" aria-hidden="true"><span class="ng">{chars('JOHN-')}</span><span class="ng">{chars('HENRY')}</span></span><span class="nl nl-2" aria-hidden="true">{chars('THYSSEN')}</span></h1>
+  <div class="hero__meta t-label"><p>Independent Digital Designer</p><p>Webdesign aus München</p><p>Schnell. Sicher. Stylisch.</p></div>
+  <h1 class="name" id="name" aria-label="John-Henry Thyssen – Webdesign aus München"><span class="vh">John-Henry Thyssen – Webdesign aus München</span><span class="nl nl-1" aria-hidden="true"><span class="ng">{chars('JOHN-')}</span><span class="ng">{chars('HENRY')}</span></span><span class="nl nl-2" aria-hidden="true">{chars('THYSSEN')}</span></h1>
   <figure class="hero__portrait portrait">{portrait()}</figure>
   <div class="hero__claim">
     <p class="claim" data-split><span>Ideen.</span> <span>Form.</span> <span>Digitale Erlebnisse.</span></p>
-    <p class="hero__sub">Webdesign und Webentwicklung – von der ersten Idee bis zur fertigen Website.</p>
+    <p class="hero__sub">Individuelle Websites für Unternehmen – persönlich betreut, direkt aus München.</p>
   </div>
 {hero_index_block}</section>
 
 <section class="sec wrap" aria-labelledby="stance-h">
-  <div class="sec-head"><h2 class="sec-head__idx t-label" id="stance-h">(01) Haltung</h2><p class="sec-head__aside t-label mute">Independent</p></div>
+  <div class="sec-head"><h2 class="sec-head__idx t-label" id="stance-h">(01) München</h2><p class="sec-head__aside t-label mute">Persönlich vor Ort</p></div>
   <div class="grid">
-    <p class="stance__text" data-scrub-words>Ich gestalte und entwickle Websites mit eigener Form – klar in der Struktur, präzise in der Typografie und sorgfältig umgesetzt bis ins Detail. Persönlich, direkt und aus einer Hand.</p>
-    <ul class="principles">{pr}</ul>
+    <p class="stance__text" data-scrub-words>Ich entwickle individuelle Websites für Unternehmen – direkt aus München. Statt einer anonymen Agentur haben Sie einen festen Ansprechpartner, der die Region kennt und für ein Gespräch auch vorbeikommt.</p>
+    <ul class="principles">{pr_local}</ul>
   </div>
 </section>
 
-{work_open}<section class="sec wrap" id="work" aria-labelledby="work-h">
-  <div class="sec-head"><p class="sec-head__idx t-label">(02)</p><p class="sec-head__aside t-label mute num">03 Konzepte</p>
+<section class="sec wrap" style="padding-top:0" aria-labelledby="promise-h">
+  <div class="sec-head"><p class="sec-head__idx t-label">(02) Versprechen</p><p class="sec-head__aside t-label mute">Was Sie bekommen</p>
+    <h2 class="sec-head__title t-h2" id="promise-h" data-split>Schnell. Sicher. Stylisch.</h2></div>
+  <div class="grid"><ul class="principles" style="margin-top:0">{pr_promise}</ul></div>
+</section>
+
+<section class="sec wrap" id="work" style="padding-top:0" aria-labelledby="work-h">
+  <div class="sec-head"><p class="sec-head__idx t-label">(03) Referenz</p><p class="sec-head__aside t-label mute">Online seit {YEAR}</p>
     <h2 class="sec-head__title t-h2" id="work-h" data-split>Selected Work</h2></div>
-  <div class="works">{works}</div>
-  <p style="margin-top:clamp(64px,8vw,120px)"><a class="btn btn--line" href="~/work/">Alle Projekte <span class="arr" aria-hidden="true">→</span></a></p>
-</section>{work_close}
+  <div class="works">{work}</div>
+</section>
 
 <div class="chapter dark" data-chapter data-header="dark">
   <section class="sec wrap" aria-labelledby="about-h">
-    <div class="sec-head"><p class="sec-head__idx t-label">({k(3)}) About</p><p class="sec-head__aside t-label mute">John-Henry Thyssen</p></div>
+    <div class="sec-head"><p class="sec-head__idx t-label">(04) About</p><p class="sec-head__aside t-label mute">John-Henry Thyssen</p></div>
     <div class="about-s__grid">
-      <h2 class="about-s__head" id="about-h" data-split>Ein Ansprechpartner – von der Idee bis zur veröffentlichten Website.</h2>
+      <h2 class="about-s__head" id="about-h" data-split>Ein Ansprechpartner in München – von der Idee bis zur fertigen Website.</h2>
       <div class="about-s__text" data-reveal>
-        <p>Ich bin John-Henry Thyssen und arbeite als unabhängiger Digital Designer. Konzeption, Gestaltung und Entwicklung liegen bei mir in einer Hand – ohne Übergaben zwischen verschiedenen Beteiligten.</p>
-        <p>So bleibt jede Entscheidung nachvollziehbar, und die fertige Website ist so nah am Entwurf, wie es nur geht.</p>
+        <p>Ich bin John-Henry Thyssen, Webdesigner aus München. Konzeption, Gestaltung und Entwicklung liegen bei mir in einer Hand – Sie sprechen von Anfang bis Ende mit derselben Person.</p>
+        <p>Wir können uns persönlich treffen, Entscheidungen bleiben nachvollziehbar, und auch nach dem Launch bin ich bei Bedarf für Sie da.</p>
         <a class="lnk" href="~/about/">Mehr über mich <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
   <section class="sec wrap" style="padding-top:0" aria-labelledby="svc-h">
-    <div class="sec-head"><h2 class="sec-head__idx t-label" id="svc-h">({k(4)}) Leistungen</h2><p class="sec-head__aside t-label mute">Aus einer Hand</p></div>
+    <div class="sec-head"><h2 class="sec-head__idx t-label" id="svc-h">(05) Leistungen</h2><p class="sec-head__aside t-label mute">Aus einer Hand</p></div>
     {svc_rows}
-    <div class="svc__note"><p data-reveal>Auf Wunsch betreue ich Ihre Website auch nach dem Launch. Feste Pakete oder Pauschalpreise gibt es nicht – jedes Angebot entsteht nach einem ersten Gespräch und passt zu Ihrem Vorhaben.</p><div data-reveal><a class="lnk" href="~/services/">Mehr zu den Leistungen <span class="arr" aria-hidden="true">→</span></a></div></div>
+    <div class="svc__note"><p data-reveal>Auch nach dem Launch bin ich bei Bedarf erreichbar – für Anpassungen, Aktualisierungen oder Fragen. Feste Pakete gibt es nicht: Jedes Angebot entsteht nach einem ersten Gespräch und passt zu Ihrem Vorhaben.</p><div data-reveal><a class="lnk" href="~/services/">Mehr zu den Leistungen <span class="arr" aria-hidden="true">→</span></a></div></div>
   </section>
   <section class="sec wrap" style="padding-top:0" aria-labelledby="proc-h">
-    <div class="sec-head"><p class="sec-head__idx t-label">({k(5)})</p><p class="sec-head__aside t-label mute">Vier Schritte</p><h2 class="sec-head__title t-h2" id="proc-h" data-split>Arbeitsweise</h2></div>
-    {steps_html}
+    <div class="sec-head"><p class="sec-head__idx t-label">(06)</p><p class="sec-head__aside t-label mute">Vier Schritte</p><h2 class="sec-head__title t-h2" id="proc-h" data-split>Arbeitsweise</h2></div>
+    {steps_list(STEPS)}
   </section>
 </div>
 
-{close_section('(' + k(6) + ') Kontakt')}
+{close_section('(07) Kontakt')}
 """
-    if not SHOW_WORK:
-        body = re.sub(r"<!--WORK-->.*?<!--/WORK-->\n?", "", body, flags=re.S)
-    page("index.html", "John-Henry Thyssen – Independent Digital Designer",
-         "John-Henry Thyssen, Independent Digital Designer. Individuelles Webdesign und Webentwicklung – von der ersten Idee bis zur fertigen Website.",
-         body, current="", intro=True, cls="home")
+    page("index.html", "John-Henry Thyssen – Webdesign aus München",
+         "Webdesigner aus München: individuelle Websites für Unternehmen – schnell, sicher und stylisch. Persönlich betreut von der ersten Idee bis zur Veröffentlichung.",
+         body, current="", intro=True, cls="home", jsonld=JSONLD)
+
+
+# Markenversprechen: Titel, Kurztext (Startseite), Stichpunkte (Leistungen)
+PROMISE = [
+    ("01", "Schnell", "Ihre Website lädt zügig – auf dem Smartphone genauso wie am Schreibtisch. Dafür sorgen schlanker Code, optimierte Bilder und der Verzicht auf unnötige Technik.",
+     ["Optimierte Ladezeiten", "Schlanker, sauberer Code", "Optimierte Bilder", "Gute Performance auf Smartphone und Desktop", "Keine unnötigen technischen Abhängigkeiten"]),
+    ("02", "Sicher", "Je weniger Technik eine Website braucht, desto weniger lässt sich angreifen. Ich setze auf moderne Grundlagen und wenige Abhängigkeiten. Hundertprozentige Sicherheit gibt es nicht – unnötige Risiken lassen sich aber vermeiden.",
+     ["Moderne technische Grundlagen", "Möglichst geringe Angriffsfläche", "Keine unnötigen Plugins", "Sicherheitsbewusste Entwicklung", "Saubere, wartbare Umsetzung"]),
+    ("03", "Stylisch", "Kein Baukasten, keine austauschbare Vorlage. Ihre Website bekommt eine eigene Gestaltung, die zu Ihrem Unternehmen und Ihrer Branche passt.",
+     ["Individuelles Webdesign", "Keine austauschbaren Templates", "Eigenständige visuelle Identität", "Hochwertige Typografie und Bildsprache", "Durchdachte Nutzerführung"]),
+]
+
+SERVICES = [
+    ("01", "Web Design", "design", "Konzeption und Gestaltung individueller Websites.",
+     "Konzeption und Gestaltung individueller Websites: von der Struktur über die Nutzerführung bis zu Typografie, Bildsprache und Farbwelt.",
+     ["Individuelle Website-Konzeption", "Gestaltung und visuelle Ausarbeitung", "Typografie, Bildsprache und Farbwelt", "Nutzerführung und Seitenstruktur", "Passend zu Branche und Unternehmen"]),
+    ("02", "Web Development", "development", "Technische Umsetzung bis zur Veröffentlichung.",
+     "Technische Umsetzung des Entwurfs: schlank, responsiv und sorgfältig getestet – bis die Website online ist.",
+     ["Technische Umsetzung", "Responsive Entwicklung für alle Geräte", "Funktionierende Interaktionen", "Optimierung und Qualitätssicherung", "Veröffentlichung der fertigen Website"]),
+    ("03", "SEO", "seo", "Technische SEO-Grundlagen sind bei jeder Website dabei.",
+     "Damit Ihre Website gefunden wird, gehören technische SEO-Grundlagen bei mir immer dazu. Bestimmte Google-Platzierungen kann niemand seriös garantieren – eine saubere Basis aber schon.",
+     ["Suchmaschinenfreundliche Seitenstruktur", "Semantisches HTML und klare Überschriften", "Eigene Seitentitel und Meta Descriptions", "Optimierte Bilder, Ladezeiten und Mobilansicht", "Strukturierte Daten, wo sinnvoll"]),
+]
+
+JSONLD = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"John-Henry Thyssen – Webdesign aus München","description":"Individuelle Websites für Unternehmen: Webdesign, Webentwicklung und technische SEO-Grundlagen.","email":"thyssen@get-vekst.de","founder":{"@type":"Person","name":"John-Henry Thyssen","jobTitle":"Independent Digital Designer"},"address":{"@type":"PostalAddress","addressLocality":"München","addressCountry":"DE"},"areaServed":{"@type":"City","name":"München"},"knowsAbout":["Webdesign","Webentwicklung","Suchmaschinenoptimierung"]}</script>
+"""
 
 
 def steps_list(steps):
@@ -456,56 +464,111 @@ def build_case(i):
          body, current="work/")
 
 
+def build_neomentric():
+    p = NEO
+    k = p["img"]
+    v = p["views"]
+    ext = ' target="_blank" rel="noopener" data-cursor="open"'
+    vh = '<span class="vh"> (öffnet in neuem Tab)</span>'
+    ideas = "".join(f'<li data-reveal><span>{j + 1:02d}</span><h3>{E(t)}</h3><p>{E(d)}</p></li>' for j, (t, d) in enumerate(p["ideas"]))
+    body = f"""
+<article>
+<header class="cs-head">
+  <div class="cs-head__meta t-label"><span>Work / {p['no']}</span><span class="tag">Abgeschlossenes Projekt</span></div>
+  <h1 class="cs-head__title" data-split>{E(p['name'])}</h1>
+  <div class="cs-head__grid">
+    <dl class="facts" data-reveal>
+      <dt>Kunde</dt><dd>neomentric, {E(p['place'])}</dd>
+      <dt>Branche</dt><dd>{E(p['sector'])}</dd>
+      <dt>Umfang</dt><dd>Rund 30 Seiten</dd>
+      <dt>Technik</dt><dd>HTML, CSS, wenig JavaScript</dd>
+      <dt>Status</dt><dd>Abgeschlossen, online seit {YEAR}</dd>
+      <dt>Website</dt><dd><a class="mail" href="{p['url']}"{ext}>neomentric.com</a></dd>
+    </dl>
+    <div class="cs-head__intro" data-reveal><p class="t-lead">{E(p['lead'])}</p><p>{E(p['intro'])}</p></div>
+    <p class="cs-head__cta" data-reveal><a class="btn" href="{p['url']}"{ext}>Website ansehen <span class="arr arr--ne" aria-hidden="true">{NE}</span>{vh}</a><a class="lnk" href="#umsetzung" data-no-pt>Umsetzung <span class="arr" aria-hidden="true">↓</span></a></p>
+  </div>
+</header>
+<div class="cs-hero"><div class="stage" data-stage>{hero_img(p, 'Startseite von neomentric.com, Desktop', lazy=False, sizes='100vw')}</div></div>
+<section class="ideas" id="umsetzung" aria-labelledby="ideas-h">
+  <div class="sec-head"><p class="sec-head__idx t-label">Design und Technik</p><p class="sec-head__aside t-label mute num">{len(p['ideas']):02d} Punkte</p><h2 class="sec-head__title t-h2" id="ideas-h" data-split>Umsetzung</h2></div>
+  <ol>{ideas}</ol>
+</section>
+<section class="views" aria-label="Screenshots der Website">
+  <div class="vrow vrow--a">
+    <figure class="vfig" data-reveal><div class="detail">{img(k + '-s1-1600.jpg', v['s1'], 1600, 1000)}</div><figcaption><span>{E(v['s1'])}</span><span>Desktop</span></figcaption></figure>
+    <figure class="vfig" data-speed="8"><div class="phone">{img(k + '-mobile-600.jpg', v['mobile'], 600, 1298)}</div><figcaption><span>{E(v['mobile'])}</span></figcaption></figure>
+  </div>
+  <div class="vrow vrow--b">
+    <figure class="vfig"><div class="win"><div class="win__bar"><span>neomentric.com</span><span>Live</span></div><div class="win__view">{img(k + '-full-1100.jpg', v['full'], 1100, p['full_h'], attrs=' data-scrollpage')}</div></div><figcaption><span>{E(v['full'])}</span><span>Bewegt sich mit dem Scrollen</span></figcaption></figure>
+  </div>
+  <div class="vrow vrow--c">
+    <figure class="vfig" data-reveal><div class="detail">{img(k + '-s2-1600.jpg', v['s2'], 1600, 1000)}</div><figcaption><span>{E(v['s2'])}</span><span>Desktop</span></figcaption></figure>
+    <figure class="vfig" data-speed="10"><div class="detail">{img(k + '-s3-1600.jpg', v['s3'], 1600, 1000)}</div><figcaption><span>{E(v['s3'])}</span><span>Desktop</span></figcaption></figure>
+  </div>
+</section>
+<section class="cs-cta" aria-label="Website ansehen">
+  <div class="cs-cta__in"><p class="t-small">Die Website ist online. Sie öffnet sich in einem neuen Tab. Alle Screenshots auf dieser Seite zeigen die veröffentlichte Website unverändert.</p>
+  <a class="big" href="{p['url']}"{ext}>neomentric.com<span class="arr" aria-hidden="true">{NE}</span>{vh}</a></div>
+</section>
+</article>
+{close_section()}
+"""
+    page(f"work/{p['slug']}/index.html", "Neomentric – Referenz – John-Henry Thyssen, Webdesign München",
+         "Referenz Neomentric: neue Website für ein Münchner Team für Training und Coaching – schlank umgesetzt, mobil optimiert, mit SEO-Grundlagen. Online unter neomentric.com.",
+         body, current=NAV[1][0])
+
+
 # ---------------------------------------------------------------- About
 def build_about():
     items = [
-        ("Was ich mache", "Konzeption, Gestaltung und Entwicklung von Websites – für Unternehmen und Menschen, die mit ihrem Auftritt etwas sagen wollen."),
-        ("Worauf ich achte", "Klare Struktur, sorgfältige Typografie, eine eigene Bildsprache und gute Bedienbarkeit auf jedem Gerät."),
-        ("Wie ich arbeite", "Direkt und in überschaubaren Schritten. Sie sprechen immer mit der Person, die Ihre Website gestaltet und baut."),
+        ("Was ich mache", "Individuelle Websites für Unternehmen – Konzeption, Gestaltung, Entwicklung und technische SEO-Grundlagen."),
+        ("Wo ich arbeite", "In München. Ich kenne die Region und ihre Unternehmen, und wir können uns jederzeit persönlich treffen."),
+        ("Worauf ich achte", "Schnell, sicher, stylisch: schlanker Code, wenige Abhängigkeiten und eine Gestaltung, die zu Ihnen passt."),
+        ("Wie ich arbeite", "Direkt und in überschaubaren Schritten. Sie sprechen immer mit der Person, die Ihre Website gestaltet und baut – auch nach dem Launch."),
     ]
     li = "".join(f'<li data-reveal><h3>{t}</h3><p>{d}</p></li>' for t, d in items)
     body = f"""
 <section class="ph-head" aria-labelledby="ph-h">
-  <div class="ph-head__meta t-label"><span>About</span><span>John-Henry Thyssen</span></div>
+  <div class="ph-head__meta t-label"><span>About</span><span>John-Henry Thyssen · München</span></div>
   <h1 class="ph-head__title" id="ph-h" data-split>About</h1>
 </section>
 <section class="about" aria-label="Über John-Henry Thyssen">
   <figure class="about__portrait portrait" data-clip>{portrait('Porträt · Platzhalter')}</figure>
   <div class="about__text" data-reveal>
-    <p class="t-lead">Ich bin John-Henry Thyssen, unabhängiger Digital Designer. Ich konzipiere, gestalte und entwickle Websites – von der ersten Idee bis zur Veröffentlichung.</p>
+    <p class="t-lead">Ich bin John-Henry Thyssen, Webdesigner aus München. Ich konzipiere, gestalte und entwickle Websites für Unternehmen – von der ersten Idee bis zur Veröffentlichung.</p>
     <p>Gestaltung und Technik gehören für mich zusammen. Weil ich beides selbst umsetze, geht zwischen Entwurf und fertiger Website nichts verloren: Typografie, Abstände und Bewegungen funktionieren im Browser so, wie sie gedacht sind.</p>
-    <p>Für jedes Projekt suche ich eine eigene Form statt einer Vorlage. Eine Website soll klar zeigen, wer dahintersteht – und sich auf jedem Bildschirm gut bedienen lassen.</p>
+    <p>Für jedes Projekt suche ich eine eigene Form statt einer Vorlage. Eine Website soll klar zeigen, wer dahintersteht, schnell laden und sich auf jedem Bildschirm gut bedienen lassen.</p>
   </div>
   <ul class="about__list">{li}</ul>
 </section>
 {close_section()}
 """
-    page("about/index.html", "About – John-Henry Thyssen",
-         "John-Henry Thyssen, Independent Digital Designer: Konzeption, Gestaltung und Entwicklung von Websites aus einer Hand.",
+    page("about/index.html", "About – John-Henry Thyssen, Webdesigner aus München",
+         "John-Henry Thyssen, Webdesigner aus München: Konzeption, Gestaltung und Entwicklung individueller Websites für Unternehmen – persönlich und aus einer Hand.",
          body, current="about/")
 
 
 # ---------------------------------------------------------------- Services
 def build_services():
-    svc = [
-        ("01", "Web Design", "design", "Konzeption und Gestaltung individueller Websites: von der Struktur über die Nutzerführung bis zu Typografie, Bildsprache und Farbwelt.",
-         ["Individuelle Website-Konzeption", "Gestaltung und visuelle Ausarbeitung", "Typografie, Bildsprache und Farbwelt", "Nutzerführung und Seitenstruktur", "Individuelle digitale Auftritte"]),
-        ("02", "Web Development", "development", "Technische Umsetzung des Entwurfs: responsiv, schnell und sorgfältig getestet – bis die Website veröffentlicht ist.",
-         ["Technische Umsetzung", "Responsive Entwicklung", "Funktionierende Interaktionen", "Optimierung und Qualitätssicherung", "Veröffentlichung der fertigen Website"]),
-    ]
     rows = "".join(
         f"""<div class="svc__row" id="{a}" data-reveal>
         <span class="svc__no">{n}</span><h2 class="svc__title">{t}</h2>
         <ol class="svc__list">{''.join(f'<li><span>0{i + 1}</span>{x}</li>' for i, x in enumerate(items))}</ol>
-        <p class="svc__intro">{intro}</p></div>""" for n, t, a, intro, items in svc)
+        <p class="svc__intro">{intro}</p></div>""" for n, t, a, _, intro, items in SERVICES)
+    promise = "".join(f'<li data-reveal><span class="t-label">{n}</span><h3>{t}</h3><p>{d}</p><ol class="svc__list" style="margin-top:18px">{"".join(f"<li><span>0{i + 1}</span>{x}</li>" for i, x in enumerate(items))}</ol></li>' for n, t, d, items in PROMISE)
     body = f"""
 <section class="ph-head" aria-labelledby="ph-h">
-  <div class="ph-head__meta t-label"><span>Services</span><span>Web Design · Web Development</span></div>
+  <div class="ph-head__meta t-label"><span>Services</span><span>Web Design · Web Development · SEO</span></div>
   <h1 class="ph-head__title" id="ph-h" data-split>Services</h1>
-  <div class="ph-head__lead"><p class="t-lead" data-reveal>Websites aus einer Hand – von der ersten Idee über Konzept und Gestaltung bis zur technischen Umsetzung und Veröffentlichung.</p></div>
+  <div class="ph-head__lead"><p class="t-lead" data-reveal>Websites aus einer Hand, direkt aus München – von der ersten Idee über Konzept und Gestaltung bis zur technischen Umsetzung, Veröffentlichung und Betreuung danach.</p></div>
 </section>
 <section class="svc-page" aria-label="Leistungen">{rows}</section>
-<section class="sec wrap" aria-labelledby="proc-h">
+<section class="sec wrap" aria-labelledby="promise-h">
+  <div class="sec-head"><p class="sec-head__idx t-label">Versprechen</p><p class="sec-head__aside t-label mute">Was das konkret heißt</p><h2 class="sec-head__title t-h2" id="promise-h" data-split>Schnell. Sicher. Stylisch.</h2></div>
+  <div class="grid"><ul class="principles" style="margin-top:0">{promise}</ul></div>
+</section>
+<section class="sec wrap" style="padding-top:0" aria-labelledby="proc-h">
   <div class="sec-head"><p class="sec-head__idx t-label">Ablauf</p><p class="sec-head__aside t-label mute">Vier Schritte</p><h2 class="sec-head__title t-h2" id="proc-h" data-split>Arbeitsweise</h2></div>
   {steps_list(STEPS)}
 </section>
@@ -513,14 +576,14 @@ def build_services():
   <h2 id="price-h" data-reveal>Individuelle Anfragen statt Pakete</h2>
   <div style="grid-column:6/12" class="price__text" data-reveal>
     <p>Ich arbeite ohne feste Pakete und ohne Pauschalpreise. Nach einem ersten Gespräch erhalten Sie ein Angebot, das zu Ihrem Vorhaben und Ihrem Umfang passt.</p>
-    <p>Auf Wunsch betreue ich Ihre Website auch nach dem Launch – etwa bei Anpassungen und Aktualisierungen.</p>
+    <p>Nach dem Launch bin ich weiter für Sie erreichbar – bei Anpassungen, Aktualisierungen oder Fragen. Und weil ich in München sitze, besprechen wir das gern auch persönlich.</p>
   </div>
 </section>
 {close_section()}
 """
     body = body.replace('<div style="grid-column:6/12" class="price__text" data-reveal>', '<div class="price__text" data-reveal>')
-    page("services/index.html", "Services – John-Henry Thyssen",
-         "Web Design und Web Development aus einer Hand: Konzeption, Gestaltung, responsive Entwicklung und Veröffentlichung. Individuelle Anfragen statt Pakete.",
+    page("services/index.html", "Leistungen: Webdesign, Webentwicklung und SEO in München – John-Henry Thyssen",
+         "Webdesign, Webentwicklung und technische SEO-Grundlagen aus einer Hand in München: individuelle Websites, schnell, sicher und stylisch. Individuelle Anfragen statt Pakete.",
          body, current="services/")
 
 
@@ -530,16 +593,17 @@ def build_contact():
                     for x in ["Neue Website", "Redesign", "Umsetzung eines Entwurfs", "Noch offen"])
     body = f"""
 <section class="ph-head" aria-labelledby="ph-h">
-  <div class="ph-head__meta t-label"><span>Contact</span><span>Erstgespräch</span></div>
+  <div class="ph-head__meta t-label"><span>Contact</span><span>Erstgespräch in München</span></div>
   <h1 class="ph-head__title" id="ph-h" data-split>Contact</h1>
-  <div class="ph-head__lead"><p class="t-lead" data-reveal>Erzählen Sie mir von Ihrem Vorhaben. Das erste Gespräch ist unverbindlich.</p></div>
+  <div class="ph-head__lead"><p class="t-lead" data-reveal>Erzählen Sie mir von Ihrem Vorhaben. Das erste Gespräch ist unverbindlich – per Video oder gern persönlich in München.</p></div>
 </section>
 <section class="contact" aria-label="Kontakt">
   <div class="contact__aside" data-reveal>
     <dl>
       <div><dt class="t-label">E-Mail</dt><dd>{MAIL_LINK}</dd></div>
+      <div><dt class="t-label">Standort</dt><dd>München – persönliche Treffen möglich</dd></div>
       <div><dt class="t-label">Erstgespräch</dt><dd>Unverbindlich</dd></div>
-      <div><dt class="t-label">Leistungen</dt><dd>Web Design · Web Development</dd></div>
+      <div><dt class="t-label">Leistungen</dt><dd>Web Design · Web Development · SEO</dd></div>
     </dl>
   </div>
   <form class="form" id="anfrage" novalidate aria-describedby="form-notice" data-reveal>
@@ -559,8 +623,8 @@ def build_contact():
 </section>
 <div style="height:var(--sec)"></div>
 """
-    page("contact/index.html", "Contact – John-Henry Thyssen",
-         "Kontakt zu John-Henry Thyssen, Independent Digital Designer: unverbindliches Erstgespräch zu Ihrem Website-Projekt.",
+    page("contact/index.html", "Kontakt – John-Henry Thyssen, Webdesign aus München",
+         "Kontakt zu John-Henry Thyssen, Webdesigner aus München: unverbindliches Erstgespräch zu Ihrem Website-Projekt – per Video oder persönlich.",
          body, current="contact/")
 
 
@@ -672,6 +736,7 @@ def build_misc():
 
 if __name__ == "__main__":
     build_home()
+    build_neomentric()
     if SHOW_WORK:
         build_work()
         for i in range(len(PROJECTS)):
