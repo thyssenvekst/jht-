@@ -367,6 +367,7 @@ a.svc__row:hover .svc__title,a.svc__row:focus-visible .svc__title{font-stretch:9
 .ph-head{padding:calc(var(--nav-h) + clamp(48px,9vw,140px)) var(--m) clamp(48px,6vw,96px)}
 .ph-head__meta{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:12px;color:var(--mute)}
 .ph-head__title{font-size:clamp(64px,13vw,220px);line-height:.8;font-weight:760;font-stretch:78%;letter-spacing:-.035em;text-transform:uppercase;margin-top:clamp(24px,3vw,44px)}
+.ph-head__title--long{font-size:clamp(44px,13vw,220px)}
 .ph-head__lead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);margin-top:clamp(32px,4vw,64px)}
 .ph-head__lead p{grid-column:5/11}
 @media (max-width:900px){.ph-head__lead p{grid-column:1/-1}}
