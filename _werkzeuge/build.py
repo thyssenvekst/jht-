@@ -635,7 +635,7 @@ def build_legal():
   <h2>Angaben gemäß § 5 DDG</h2>
   <p>John-Henry Thyssen<br>Webdesign und Entwicklung individueller Unternehmenswebsites<br>Metzstraße 14<br>81667 München<br>Deutschland</p>
   <h2>Kontakt</h2>
-  <p>E-Mail: {lm}<br>WhatsApp/Telefon: <span class="ph">Nummer ergänzen</span></p>
+  <p>E-Mail: {lm}<br>WhatsApp/Telefon: <a class="mail" href="tel:+4915120271857">+49 151 20271857</a></p>
   <h2>Umsatzsteuer</h2>
   <p><span class="ph">Angabe nach Klärung mit dem Finanzamt</span></p>
   <h2>Haftung für Links</h2>
