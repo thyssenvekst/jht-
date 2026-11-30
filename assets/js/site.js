@@ -167,7 +167,7 @@
       var status = $("#form-status");
       if (firstBad) { status.hidden = true; firstBad.focus(); return; }
       status.hidden = false;
-      status.textContent = "Nicht gesendet: Der Formularversand ist noch nicht eingerichtet. Ihre Eingaben bleiben auf dieser Seite erhalten, es wurde nichts übertragen. Bitte schreiben Sie mir direkt an thyssen@get-vekst.de.";
+      status.textContent = "Nicht gesendet: Der Formularversand ist noch nicht eingerichtet. Ihre Eingaben bleiben auf dieser Seite erhalten, es wurde nichts übertragen. Bitte schreiben Sie mir direkt an info@jht-webdesign.com.";
       status.focus();
     });
   }

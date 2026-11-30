@@ -108,7 +108,7 @@ PROJECTS = [
 
 E = html.escape
 
-MAIL = "thyssen@get-vekst.de"
+MAIL = "info@jht-webdesign.com"
 MAIL_LINK = f'<a class="mail" href="mailto:{MAIL}">{MAIL}</a>'
 # Pfeil nach rechts oben als Zeichnung (das Zeichen U+2197 wird auf iOS als Emoji dargestellt)
 NE = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 15.5 15.5 4.5M6.5 4.5h9v9"/></svg>'
@@ -351,7 +351,7 @@ SERVICES = [
      ["Suchmaschinenfreundliche Seitenstruktur", "Semantisches HTML und klare Überschriften", "Eigene Seitentitel und Meta Descriptions", "Optimierte Bilder, Ladezeiten und Mobilansicht", "Strukturierte Daten, wo sinnvoll"]),
 ]
 
-JSONLD = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"John-Henry Thyssen – Webdesign aus München","description":"Individuelle Websites für Unternehmen: Webdesign, Webentwicklung und technische SEO-Grundlagen.","email":"thyssen@get-vekst.de","founder":{"@type":"Person","name":"John-Henry Thyssen","jobTitle":"Independent Digital Designer"},"address":{"@type":"PostalAddress","addressLocality":"München","addressCountry":"DE"},"areaServed":{"@type":"City","name":"München"},"knowsAbout":["Webdesign","Webentwicklung","Suchmaschinenoptimierung"]}</script>
+JSONLD = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"John-Henry Thyssen – Webdesign aus München","description":"Individuelle Websites für Unternehmen: Webdesign, Webentwicklung und technische SEO-Grundlagen.","email":"info@jht-webdesign.com","founder":{"@type":"Person","name":"John-Henry Thyssen","jobTitle":"Independent Digital Designer"},"address":{"@type":"PostalAddress","addressLocality":"München","addressCountry":"DE"},"areaServed":{"@type":"City","name":"München"},"knowsAbout":["Webdesign","Webentwicklung","Suchmaschinenoptimierung"]}</script>
 """
 
 
