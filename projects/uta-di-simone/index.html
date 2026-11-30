@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uta Di Simone – Architekturbüro für Hochbau, München</title>
+<meta name="description" content="Uta Di Simone, Dipl.-Ing. (FH), Architekturbüro für Hochbau in München. Neubau, Bauen im Bestand, Sanierung, Denkmalschutz, alle Leistungsphasen der HOAI.">
+<meta name="theme-color" content="#121211">
+<link rel="preconnect" href="https://image.jimcdn.com">
+<style>
+:root{
+  --ink:#121211;--ink-2:#1b1b1a;--ink-3:#2a2a28;
+  --paper:#f4f4f1;--paper-2:#e7e7e2;
+  --stone:#8d8c86;--stone-l:#b9b8b2;
+  --line-d:rgba(255,255,255,.14);--line-l:rgba(18,18,17,.14);
+  --signal:#c23a22;
+  --g:clamp(16px,3.2vw,48px);
+  --f:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 16px/1.5 var(--f);font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--paper);color:var(--ink);padding:8px 12px;z-index:100}
+.skip:focus{left:8px}
+.wrap{padding-inline:var(--g)}
+.meta{font-size:12px;letter-spacing:.06em;text-transform:uppercase;line-height:1.4}
+.muted{color:var(--stone)}
+h1,h2,h3,p{margin:0}
+h2.sec{font-size:clamp(26px,3vw,40px);font-weight:500;letter-spacing:-.02em;line-height:1.08}
+
+/* ---------- Header (Foster: zurückhaltend, dunkel, minimal) ---------- */
+.hd{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px;padding-inline:var(--g);color:#fff;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.hd.solid{background:rgba(18,18,17,.94);border-color:var(--line-d);backdrop-filter:blur(8px)}
+.mark{display:flex;align-items:baseline;gap:14px;white-space:nowrap}
+.mark b{font-weight:600;font-size:17px;letter-spacing:-.01em}
+.mark span{font-size:12px;color:rgba(255,255,255,.62)}
+.nav{display:flex;gap:28px;font-size:14px}
+.nav a{position:relative;padding:6px 0;color:rgba(255,255,255,.78)}
+.nav a:hover,.nav a[aria-current="true"]{color:#fff}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:currentColor;transition:right .3s}
+.nav a:hover::after,.nav a[aria-current="true"]::after{right:0}
+.menu-btn{display:none;background:none;border:1px solid var(--line-d);border-radius:999px;padding:7px 16px;font-size:13px;cursor:pointer}
+@media (max-width:860px){
+  .mark span{display:none}
+  .menu-btn{display:block}
+  .nav{position:fixed;inset:64px 0 auto;flex-direction:column;gap:0;background:var(--ink);border-bottom:1px solid var(--line-d);padding:8px var(--g) 20px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:.25s}
+  .nav.open{opacity:1;visibility:visible;transform:none}
+  .nav a{padding:14px 0;font-size:20px;border-bottom:1px solid var(--line-d)}
+  .nav a::after{display:none}
+}
+
+/* ---------- Hero (Foster: immersives Bild, wenige präzise Angaben) ---------- */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#000}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 7s ease-out}
+.slide.on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(0,0,0,.62) 100%);pointer-events:none}
+.hero-ui{position:absolute;inset:auto 0 0;z-index:2;display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding:0 var(--g) clamp(22px,4vh,40px)}
+.cap{max-width:560px}
+.cap .meta{color:rgba(255,255,255,.7);margin-bottom:10px}
+.cap h1{font-size:clamp(28px,3.6vw,52px);font-weight:500;letter-spacing:-.025em;line-height:1.04}
+.cap p{margin-top:10px;color:rgba(255,255,255,.82);font-size:15px}
+.dots{display:flex;gap:6px;align-items:center}
+.dots button{width:44px;height:28px;background:none;border:0;padding:0;cursor:pointer;position:relative}
+.dots button::before{content:"";position:absolute;left:0;right:0;top:13px;height:2px;background:rgba(255,255,255,.3)}
+.dots button span{position:absolute;left:0;top:13px;height:2px;width:0;background:#fff}
+.dots button.on span{width:100%;transition:width 6.5s linear}
+.dots button.done span{width:100%}
+.scroll-hint{position:absolute;z-index:2;left:50%;bottom:clamp(22px,4vh,40px);transform:translateX(-50%);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-hint i{width:1px;height:34px;background:linear-gradient(#fff,transparent);animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:700px){.scroll-hint{display:none}.hero-ui{grid-template-columns:1fr}}
+
+/* ---------- Haltung (hell) ---------- */
+.light{background:var(--paper);color:var(--ink)}
+.stance{padding:clamp(80px,13vw,180px) var(--g) clamp(72px,10vw,140px);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g)}
+.stance .lbl{grid-column:1/4}
+.stance blockquote{grid-column:4/12;margin:0;font-size:clamp(24px,2.9vw,42px);line-height:1.18;letter-spacing:-.02em;font-weight:400}
+.stance blockquote em{font-style:normal;color:var(--stone)}
+.stance figcaption{margin-top:28px}
+.trio{grid-column:4/13;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g);margin-top:clamp(56px,7vw,100px);border-top:1px solid var(--line-l);padding-top:24px}
+.trio h3{font-size:17px;font-weight:600;margin:10px 0 8px}
+.trio p{font-size:15px;color:#4a4a46;max-width:34ch}
+@media (max-width:860px){.stance .lbl,.stance blockquote,.trio{grid-column:1/-1}.trio{grid-template-columns:1fr;gap:28px}}
+
+/* ---------- Projektindex (Herzog & de Meuron: dunkel, Pillen, Suchzeile) ---------- */
+.index{background:var(--ink);padding:clamp(72px,9vw,128px) var(--g) clamp(72px,9vw,120px)}
+.ix-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:28px}
+.ix-head .count{font-size:14px;color:var(--stone)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pill{border:1px solid var(--line-d);background:transparent;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;color:rgba(255,255,255,.82);transition:background .2s,color .2s,border-color .2s}
+.pill:hover{border-color:rgba(255,255,255,.5);color:#fff}
+.pill[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.pill sup{font-size:10px;margin-left:4px;opacity:.6}
+.search{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line-d);padding:14px 0;margin-bottom:clamp(32px,4vw,56px)}
+.search svg{flex:none;opacity:.6}
+.search input{flex:1;background:none;border:0;outline:0;font-size:clamp(18px,1.8vw,24px);letter-spacing:-.01em;padding:4px 0}
+.search input::placeholder{color:#5e5d58}
+.ix-body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--g);align-items:start}
+.ix-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-d)}
+.ix-list li[hidden]{display:none}
+.ix-list a{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line-d);transition:color .2s,padding .25s}
+.ix-list a .n{font-size:12px;color:var(--stone)}
+.ix-list a .t{font-size:17px;letter-spacing:-.01em}
+.ix-list a .k{font-size:12px;color:var(--stone);text-align:right}
+.ix-list a:hover,.ix-list a.act{padding-left:10px}
+.ix-list a:hover .t,.ix-list a.act .t{color:#fff}
+.ix-list .ext .t::after{content:" ↗";color:var(--stone)}
+.ix-empty{padding:18px 0;color:var(--stone)}
+.ix-view{position:sticky;top:88px}
+.ix-view .frame{aspect-ratio:4/3;background:var(--ink-2);overflow:hidden}
+.ix-view img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.ix-view .vcap{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:14px}
+.further{margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--line-d);padding-top:18px;display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g)}
+.further .meta{grid-column:1/4;color:var(--stone)}
+.further ul{grid-column:4/13;list-style:none;margin:0;padding:0;columns:2;column-gap:var(--g);font-size:15px}
+.further li{break-inside:avoid;padding:6px 0;color:rgba(255,255,255,.75)}
+.further a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.ix-body{grid-template-columns:1fr}.ix-view{display:none}.further .meta,.further ul{grid-column:1/-1}.further ul{columns:1}}
+
+/* ---------- Starnberg (Architecture of Silence: Textzone oben, große Typografie unten) ---------- */
+.silence{position:relative;min-height:110svh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;color:#f1f1ec}
+.silence>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.35) brightness(.5) contrast(1.08)}
+.silence::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,9,.88) 0,rgba(10,10,9,.55) 34%,rgba(10,10,9,.08) 58%,rgba(10,10,9,.82) 100%)}
+[id]{scroll-margin-top:64px}
+.sil-top{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g);padding:clamp(96px,11vw,150px) var(--g) 0}
+.sil-top .meta{grid-column:1/4;color:rgba(255,255,255,.66)}
+.sil-top .txt{grid-column:5/9;font-size:15px;line-height:1.6;color:rgba(255,255,255,.86)}
+.sil-top .txt p+p{margin-top:12px}
+.sil-top .pub{grid-column:10/13;font-size:13px;line-height:1.6;color:rgba(255,255,255,.72)}
+.sil-top .pub ul{list-style:none;margin:8px 0 0;padding:0}
+.sil-bot{position:relative;padding:0 var(--g) clamp(28px,4vw,52px)}
+.sil-bot .meta{display:flex;justify-content:space-between;color:rgba(255,255,255,.66);border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:12px;margin-bottom:6px}
+.sil-bot h2{font-size:clamp(52px,10.4vw,168px);font-weight:500;letter-spacing:-.045em;line-height:.9;margin-left:-.04em}
+@media (max-width:860px){.sil-top .meta,.sil-top .txt,.sil-top .pub{grid-column:1/-1}.silence{min-height:auto;gap:64px}.silence::before{background:linear-gradient(180deg,rgba(10,10,9,.86),rgba(10,10,9,.7) 70%,rgba(10,10,9,.85))}}
+
+/* ---------- Projektstrom (BIG: hell, asymmetrisch, Metadaten) ---------- */
+.stream{padding:clamp(80px,10vw,150px) 0 clamp(40px,5vw,80px)}
+.stream-head{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g);margin-bottom:clamp(64px,8vw,120px)}
+.stream-head .meta{grid-column:1/4;color:var(--stone)}
+.stream-head h2{grid-column:4/10}
+.pj{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);padding-inline:var(--g);margin-bottom:clamp(88px,11vw,170px);scroll-margin-top:80px}
+.pj figure{margin:0}
+.pj .img{overflow:hidden;background:var(--paper-2)}
+.pj .img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.pj a.img:hover img{transform:scale(1.025)}
+.pj .info{display:grid;grid-template-columns:auto 1fr;column-gap:18px;row-gap:2px;margin-top:14px;font-size:14px;align-content:start}
+.pj .info .n{color:var(--stone);grid-row:span 3}
+.pj .info h3{font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.pj .info .loc{color:var(--stone)}
+.pj .info p.d{margin-top:10px;color:#44443f;max-width:44ch;line-height:1.55;font-size:14.5px}
+.pj .info .tags{margin-top:10px}
+/* Varianten */
+.v1 figure{grid-column:1/9}.v1 .img{aspect-ratio:3/2}.v1 .info{grid-column:9/13;align-self:end}
+.v2 figure{grid-column:6/12}.v2 .img{aspect-ratio:4/5}.v2 .info{grid-column:2/6;grid-row:1;align-self:center}
+.v3 figure{grid-column:3/11}.v3 .img{aspect-ratio:16/9}
+.v4 figure:first-child{grid-column:1/6}.v4 figure:first-child .img{aspect-ratio:3/4}
+.v4 figure:nth-child(2){grid-column:7/13;margin-top:clamp(80px,14vw,220px)}.v4 figure:nth-child(2) .img{aspect-ratio:4/3}
+.v5 figure{grid-column:2/7}.v5 .img{aspect-ratio:1/1}.v5 .info{grid-column:8/12;align-self:start;margin-top:0}
+.v6 figure{grid-column:5/13}.v6 .img{aspect-ratio:16/10}
+.pair{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);padding-inline:var(--g);margin-bottom:clamp(88px,11vw,170px)}
+.pair .pj{display:block;padding:0;margin:0}
+.pair .a{grid-column:1/7}.pair .a .img{aspect-ratio:4/3}
+.pair .b{grid-column:8/12;margin-top:clamp(60px,10vw,160px)}.pair .b .img{aspect-ratio:3/4}
+@media (max-width:860px){
+  .stream-head .meta,.stream-head h2{grid-column:1/-1}
+  .pj figure,.pj .info,.v4 figure:first-child,.v4 figure:nth-child(2),.pair .a,.pair .b{grid-column:1/-1!important;grid-row:auto!important;margin-top:0}
+  .v4 figure:nth-child(2){margin-top:32px!important}
+  .pair .b{margin-top:72px}
+  .v2 .img{aspect-ratio:4/5}
+  .pj .info{margin-top:14px!important}
+}
+
+/* ---------- OMA: großes Bild, Projekttitel überlagert ---------- */
+.oma{position:relative;background:var(--ink);color:#fff;margin-bottom:clamp(88px,11vw,170px);scroll-margin-top:64px}
+.oma .stage{position:relative;height:clamp(520px,92vh,980px);overflow:hidden}
+.oma .stage img{width:100%;height:100%;object-fit:cover}
+.oma .title{position:absolute;left:var(--g);right:var(--g);top:clamp(70px,9vw,120px);font-size:clamp(46px,9.2vw,150px);font-weight:700;letter-spacing:-.05em;line-height:.86;text-transform:uppercase;mix-blend-mode:difference;color:#fff}
+.oma .title span{display:block}
+.oma .title span:nth-child(2){padding-left:18%}
+.oma .tag{position:absolute;right:var(--g);bottom:var(--g);background:#fff;color:var(--ink);padding:16px 18px;max-width:340px;font-size:14px;line-height:1.5}
+.oma .tag b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.oma .row{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g);padding:var(--g)}
+.oma .row figure{margin:0}
+.oma .row .c1{grid-column:1/5}.oma .row .c2{grid-column:5/9}
+.oma .row img{aspect-ratio:4/5;width:100%;object-fit:cover}
+.oma .row .c3{grid-column:9/13;align-self:end;font-size:15px;color:rgba(255,255,255,.82)}
+.oma .row .c3 p+p{margin-top:12px}
+@media (max-width:860px){.oma .row .c1,.oma .row .c2,.oma .row .c3{grid-column:span 12}.oma .row .c1,.oma .row .c2{grid-column:span 6}.oma .tag{position:static;max-width:none;margin:0}.oma .stage{height:clamp(440px,80vh,700px)}}
+
+/* ---------- Leistungen ---------- */
+.serv{padding:clamp(80px,10vw,150px) var(--g);border-top:1px solid var(--line-l);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g)}
+.serv .lead{grid-column:1/4}
+.serv .lead p{margin-top:18px;color:#4a4a46;font-size:15px;max-width:28ch}
+.fields{grid-column:4/13;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.fields li{padding:16px 16px 28px 0;border-right:1px solid var(--line-l)}
+.fields li+li{padding-left:16px}
+.fields li:last-child{border-right:0}
+.fields .n{font-size:12px;color:var(--stone)}
+.fields h3{font-size:clamp(18px,1.6vw,22px);font-weight:600;letter-spacing:-.015em;margin:10px 0 8px;line-height:1.2}
+.fields p{font-size:14px;color:#4a4a46}
+.hoai{grid-column:4/13;margin-top:clamp(40px,5vw,72px)}
+.hoai .meta{margin-bottom:14px;color:var(--stone)}
+.hoai ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,1fr);border-top:1px solid var(--line-l)}
+.hoai li{padding:12px 10px 0 0;font-size:13px;line-height:1.35}
+.hoai li b{display:block;font-size:22px;font-weight:500;letter-spacing:-.02em;margin-bottom:6px}
+@media (max-width:1100px){.hoai ol{grid-template-columns:repeat(3,1fr);row-gap:18px}}
+@media (max-width:860px){.serv .lead,.fields,.hoai{grid-column:1/-1}.fields{grid-template-columns:1fr 1fr}.fields li:nth-child(2){border-right:0}.fields li:nth-child(3){padding-left:0}.fields li:nth-child(n+3){border-top:1px solid var(--line-l)}}
+@media (max-width:480px){.fields{grid-template-columns:1fr}.fields li{border-right:0;padding-left:0!important;border-top:1px solid var(--line-l)}.fields li:first-child{border-top:0}.hoai ol{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- Person ---------- */
+.person{background:var(--paper-2);color:var(--ink);padding:clamp(80px,10vw,150px) var(--g);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g)}
+.person .lbl{grid-column:1/4;color:var(--stone)}
+.person .main{grid-column:4/9}
+.person .main h2{margin-bottom:10px}
+.person .main .sub{color:var(--stone);margin-bottom:28px}
+.person .main p{font-size:17px;line-height:1.55;max-width:52ch}
+.person .main p+p{margin-top:14px}
+.person aside{grid-column:9/13;font-size:14px}
+.person aside h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;margin-bottom:10px}
+.person aside ul{list-style:none;margin:0 0 32px;padding:0;border-top:1px solid var(--line-l)}
+.person aside li{padding:9px 0;border-bottom:1px solid var(--line-l);display:flex;justify-content:space-between;gap:12px}
+.person aside li span:last-child{color:var(--stone);text-align:right;white-space:nowrap}
+@media (max-width:860px){.person .lbl,.person .main,.person aside{grid-column:1/-1}}
+
+/* ---------- Kontakt ---------- */
+.contact{background:var(--ink);padding:clamp(80px,10vw,150px) var(--g) clamp(56px,6vw,90px)}
+.contact .big{display:block;font-size:clamp(34px,6vw,92px);font-weight:500;letter-spacing:-.04em;line-height:1;margin:18px 0 clamp(48px,6vw,90px);width:fit-content;border-bottom:2px solid rgba(255,255,255,.25);padding-bottom:6px;transition:border-color .3s}
+.contact .big:hover{border-color:var(--signal)}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--g);border-top:1px solid var(--line-d);padding-top:20px;font-size:15px}
+.cgrid .meta{color:var(--stone);margin-bottom:8px}
+.cgrid a:hover{text-decoration:underline;text-underline-offset:3px}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:14px;border:1px solid var(--line-d);border-radius:999px;padding:9px 18px;font-size:14px;transition:background .2s,color .2s}
+.cta:hover{background:var(--paper);color:var(--ink);text-decoration:none!important}
+@media (max-width:860px){.cgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.cgrid{grid-template-columns:1fr}}
+
+/* ---------- Footer ---------- */
+.ft{background:var(--ink);border-top:1px solid var(--line-d);padding:22px var(--g) 28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;font-size:13px;color:var(--stone)}
+.ft nav{display:flex;flex-wrap:wrap;gap:20px}
+.ft a:hover{color:#fff}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+.no-js .rv{opacity:1;transform:none}
+</style>
+</head>
+<body class="no-js">
+<a class="skip" href="#projekte">Zu den Projekten springen</a>
+
+<header class="hd" id="top">
+  <a class="mark" href="#top" aria-label="Uta Di Simone – zum Seitenanfang"><b>Uta Di Simone</b><span>Architekturbüro für Hochbau</span></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menü</button>
+  <nav class="nav" id="nav" aria-label="Hauptnavigation">
+    <a href="#projekte">Projekte</a>
+    <a href="#arbeitsweise">Arbeitsweise</a>
+    <a href="#person">Über Uta Di Simone</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<main>
+<!-- Foster + Partners: immersive Bildfläche, minimale Angaben, Scrollhinweis -->
+<section data-nav="" class="hero" aria-label="Ausgewählte Projekte">
+  <div class="slide on" data-n="Neubau · Ostufer Starnberger See" data-t="Haus am Starnberger See" data-d="Ein Haus in Sichtbeton, überzogen mit einem Muster aus sandgestrahlten Flächen." data-h="#starnberg">
+    <img src="https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sfbadd58d1b6a0ba6/image/i3f9d69fbc6858da7/version/1549266312/image.jpg" alt="Haus am Starnberger See: auskragendes Obergeschoss aus Sichtbeton über dem Rasen" fetchpriority="high">
+  </div>
+  <div class="slide" data-n="Neubau · München" data-t="Einfamilienhaus Oggersheimer Straße" data-d="Wandelbares Haus – anpassungsfähig für jetzige und künftige Nutzungen." data-h="#oggersheimer">
+    <img src="https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sfbadd58d1b6a0ba6/image/ied28aebc6cad9d2b/version/1660320312/image.jpg" alt="Einfamilienhaus Oggersheimer Straße: Fassade mit versetzten Ebenen zwischen Bäumen" loading="lazy">
+  </div>
+  <div class="slide" data-n="Bauen im Bestand · München-Giesing" data-t="Kaffeemühlenhaus" data-d="Dreiseitiger Anbau in Holz um ein Haus aus den 30er Jahren. Dialog von alt und neu." data-h="#giesing">
+    <img src="https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sfbadd58d1b6a0ba6/image/iba123b5428eec8f5/version/1566751204/image.jpg" alt="Wohnhausumbau Giesing: schwarz lasierter Holzanbau mit roten Fassadenelementen" loading="lazy">
+  </div>
+  <div class="slide" data-n="Innenausbau · München-Nymphenburg" data-t="Wohnung in Nymphenburg" data-d="Lichtdurchflutete Räume, präzise Architektur, starke Kontraste." data-h="#nymphenburg">
+    <img src="https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sfbadd58d1b6a0ba6/image/i7065b7dc2090d302/version/1549227063/image.jpg" alt="Wohnung in Nymphenburg: weiße Einbauten und dunkler Boden" loading="lazy">
+  </div>
+  <div class="hero-ui">
+    <a class="cap" id="cap" href="#starnberg">
+      <div class="meta" id="cap-n">Neubau · Ostufer Starnberger See</div>
+      <h1 id="cap-t">Haus am Starnberger See</h1>
+      <p id="cap-d">Ein Haus in Sichtbeton, überzogen mit einem Muster aus sandgestrahlten Flächen.</p>
+    </a>
+    <div class="dots" role="group" aria-label="Projektbild wählen">
+      <button class="on" aria-label="Bild 1: Haus am Starnberger See" aria-current="true"><span></span></button>
+      <button aria-label="Bild 2: Einfamilienhaus Oggersheimer Straße"><span></span></button>
+      <button aria-label="Bild 3: Kaffeemühlenhaus Giesing"><span></span></button>
+      <button aria-label="Bild 4: Wohnung in Nymphenburg"><span></span></button>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">Scrollen<i></i></div>
+</section>
+
+<!-- Haltung / Arbeitsweise -->
+<section data-nav="arbeitsweise" class="light" id="arbeitsweise" aria-labelledby="aw-h">
+  <div class="stance">
+    <div class="lbl meta rv" id="aw-h">Arbeitsweise</div>
+    <figure class="rv" style="grid-column:4/12;margin:0">
+      <blockquote>Jede Bauaufgabe ist anders und einzigartig und entwickelt sich neu aus ihren Anforderungen. <em>Daher sehen meine Arbeiten immer anders aus – jedes Haus ist neu und unverwechselbar.</em></blockquote>
+      <figcaption class="meta muted">Uta Di Simone</figcaption>
+    </figure>
+    <div class="trio">
+      <div class="rv"><span class="meta muted">01</span><h3>Aus der Bauaufgabe</h3><p>Kein festes Repertoire. Die Gestaltung entwickelt sich aus den Anforderungen des jeweiligen Vorhabens.</p></div>
+      <div class="rv"><span class="meta muted">02</span><h3>Aus dem Ort</h3><p>Jeder Entwurf ist eine Antwort auf seinen Ort – auf Grundstück, Hang, Licht und Umgebung.</p></div>
+      <div class="rv"><span class="meta muted">03</span><h3>Für die Nutzer</h3><p>Grundrisse und Materialien richten sich nach den Bedürfnissen der Menschen, die darin leben und arbeiten.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Herzog & de Meuron: dunkler Index, Pillenfilter, Suchzeile, dominantes Bild -->
+<section data-nav="projekte" class="index" id="projekte" aria-labelledby="ix-h">
+  <div class="ix-head">
+    <h2 class="sec" id="ix-h">Projekte</h2>
+    <span class="count" id="ix-count" aria-live="polite">11 Projekte</span>
+  </div>
+  <div class="pills" role="group" aria-label="Projekte filtern">
+    <button class="pill" aria-pressed="true" data-f="alle">Alle</button>
+    <button class="pill" aria-pressed="false" data-f="neubau">Neubau</button>
+    <button class="pill" aria-pressed="false" data-f="bestand">Bauen im Bestand</button>
+    <button class="pill" aria-pressed="false" data-f="sanierung">Sanierung</button>
+    <button class="pill" aria-pressed="false" data-f="denkmal">Denkmalschutz</button>
+    <button class="pill" aria-pressed="false" data-f="innen">Innenausbau</button>
+    <button class="pill" aria-pressed="false" data-f="wohnen">Wohnen</button>
+    <button class="pill" aria-pressed="false" data-f="oeffentlich">Bildung &amp; Kirche</button>
+  </div>
+  <label class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    <span class="skip">Projekte durchsuchen</span>
+    <input type="search" id="q" placeholder="Suchen – Projekt, Ort oder Material" autocomplete="off">
+  </label>
+  <div class="ix-body">
+    <ul class="ix-list" id="ix">
+      <li data-c="neubau wohnen" data-s="starnberger see sichtbeton beton lichthof einfamilienhaus häuser des jahres"><a href="#starnberg" data-img="i3f2ecb63815cb8c8/version/1566758383" data-loc="Ostufer Starnberger See"><span class="n">01</span><span class="t">Haus am Starnberger See</span><span class="k">Neubau</span></a></li>
+      <li data-c="neubau wohnen" data-s="oggersheimer straße münchen sichtbeton stahltreppe einfamilienhaus"><a href="#oggersheimer" data-img="ib3468705c014e62e/version/1660320604" data-loc="München"><span class="n">02</span><span class="t">Einfamilienhaus Oggersheimer Straße</span><span class="k">Neubau</span></a></li>
+      <li data-c="bestand sanierung wohnen" data-s="giesing münchen kaffeemühlenhaus holz anbau kernsanierung"><a href="#giesing" data-img="i5c5bbef887ec0d01/version/1566751199" data-loc="München-Giesing"><span class="n">03</span><span class="t">Wohnhausumbau Giesing</span><span class="k">Bauen im Bestand</span></a></li>
+      <li data-c="innen wohnen" data-s="nymphenburg münchen wohnung weiß glas stahl sauna schneeweißchen"><a href="#nymphenburg" data-img="ia1c33c6df18fb7b5/version/1569588855" data-loc="München-Nymphenburg"><span class="n">04</span><span class="t">Wohnung in Nymphenburg</span><span class="k">Innenausbau</span></a></li>
+      <li data-c="wohnen" data-s="pullach einfamilienhaus treppe"><a href="#pullach" data-img="ifdf7a87c33757103/version/1551295019" data-loc="Pullach"><span class="n">05</span><span class="t">Einfamilienhaus in Pullach</span><span class="k">Wohnen</span></a></li>
+      <li data-c="bestand wohnen" data-s="icking wohnhaus umbau treppe"><a href="#icking" data-img="i4c38bd2a40a85a66/version/1549227375" data-loc="Icking"><span class="n">06</span><span class="t">Wohnhausumbau Icking</span><span class="k">Bauen im Bestand</span></a></li>
+      <li data-c="bestand denkmal wohnen" data-s="gärtnerplatz loft lagerhallen rückgebäude münchen"><a href="#loft" data-img="i6b054a46c5471091/version/1504963964" data-loc="München, Gärtnerplatz"><span class="n">07</span><span class="t">Loft am Gärtnerplatz</span><span class="k">Denkmalschutz</span></a></li>
+      <li data-c="bestand denkmal oeffentlich" data-s="haidhausen jugendkirche kirche altar sichtbeton akustik drescher kubina"><a href="#jugendkirche" data-img="if8714fc83c59dfa4/version/1562522524" data-loc="München-Haidhausen"><span class="n">08</span><span class="t">Jugendkirche Haidhausen</span><span class="k">Denkmalschutz</span></a></li>
+      <li data-c="sanierung wohnen" data-s="röcklplatz wohnung sanierung münchen"><a href="#roecklplatz" data-img="ic4f5ca1cdcb06103/version/1549286981" data-loc="München, Röcklplatz"><span class="n">09</span><span class="t">Sanierung Wohnung am Röcklplatz</span><span class="k">Sanierung</span></a></li>
+      <li data-c="sanierung oeffentlich" data-s="girotondo kindergarten sanierung farbe"><a href="#girotondo" data-img="i6e6ddffe5804d38b/version/1549285484" data-loc="Kindergarten"><span class="n">10</span><span class="t">Sanierung Kindergarten Girotondo</span><span class="k">Sanierung</span></a></li>
+      <li data-c="sanierung oeffentlich" data-s="edith-stein-gymnasium schule fassade brandschutz"><a href="#edithstein" data-img="i681986ae2517f664/version/1549275598" data-loc="Fassade 2013"><span class="n">11</span><span class="t">Sanierung Edith-Stein-Gymnasium</span><span class="k">Sanierung</span></a></li>
+      <li class="ix-empty" id="ix-empty" hidden>Kein Projekt passt zu dieser Auswahl.</li>
+    </ul>
+    <div class="ix-view" aria-hidden="true">
+      <div class="frame"><img id="ix-img" src="https://image.jimcdn.com/app/cms/image/transf/dimension=1600x1600:format=jpg/path/sfbadd58d1b6a0ba6/image/i3f2ecb63815cb8c8/version/1566758383/image.jpg" alt="" loading="lazy"></div>
+      <div class="vcap"><span id="ix-t">Haus am Starnberger See</span><span class="muted" id="ix-l">Ostufer Starnberger See</span></div>
+    </div>
+  </div>
+  <div class="further">
+    <div class="meta">Weitere Projekte<br>auf di-simone.de</div>
+    <ul>
+      <li><a href="https://www.di-simone.de/projektbeispiele/wohnhausumbau-klagenfurter-str/" target="_blank" rel="noopener">Wohnhausumbau Klagenfurter Straße ↗</a></li>
+      <li><a href="https://www.di-simone.de/projektbeispiele/wohnungsumbau-in-sendling/" target="_blank" rel="noopener">Wohnungsumbau in Sendling ↗</a></li>
+      <li><a href="https://www.di-simone.de/projektbeispiele/sanierung-eines-einfamilienhasuses-in-icking/" target="_blank" rel="noopener">Sanierung eines Einfamilienhauses in Icking ↗</a></li>
+      <li><a href="https://www.di-simone.de/projektbeispiele/mehrfamilienhaus-anbau-von-balkonen/" target="_blank" rel="noopener">Mehrfamilienhaus – Anbau von Balkonen ↗</a></li>
+      <li><a href="https://www.di-simone.de/projektbeispiele/mehrfamilienhaus-brandschutzsanierung-treppenhaus/" target="_blank" rel="noopener">Mehrfamilienhaus – Brandschutzsanierung Treppenhaus ↗</a></li>
+      <li><a href="https://www.di-simone.de/projektbeispiele/sanierung-von-b%C3%A4dern-in-einem-wohnkomplex/" target="_blank" rel="noopener">Sanierung von Bädern in einem Wohnkomplex ↗</a></li>
+      <li><a href="https://www.di-simone.de/projektbeispiele/sanierung-edith-stein-gymnasium-sportgeb%C3%A4ude/" target="_blank" rel="noopener">Edith-Stein-Gymnasium – Sportgebäude ↗</a></li>
+      <li><a href="https://www.di-simone.de/projektbeispiele/umbau-sanit%C3%A4re-anlagen-in-einer-kirchlichen-einrichtung/" target="_blank" rel="noopener">Umbau sanitäre Anlagen, kirchliche Einrichtung ↗</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Architecture of Silence: Haus in ruhiger Landschaft, Textzone oben, große Typografie unten -->
+<section data-nav="projekte" class="silence" id="starnberg" aria-labelledby="st-h">
+  <img src="https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sfbadd58d1b6a0ba6/image/i8ec2f837ea3b0571/version/1549266312/image.jpg" alt="Haus am Starnberger See: der Flachbau liegt ruhig im Gelände" loading="lazy">
+  <div class="sil-top">
+    <div class="meta">01 — Haus am Starnberger See<br>Neubau, Ostufer</div>
+    <div class="txt rv">
+      <p>Das Grundstück liegt in leichter Hanglage, fünf Minuten vom See entfernt. Wände und Decken sind fast durchgehend aus Sichtbeton, die Fassade aus Betonfertigteilen mit Kerndämmung, kombiniert mit Aluminiumverbundtafeln.</p>
+      <p>Das zurückgezogene, schwarz verkleidete Sockelgeschoss lässt den Hauptwohnbereich über dem Gelände schweben. In seiner Mitte liegt ein Lichthof – das Herz des Hauses.</p>
+    </div>
+    <div class="pub rv">
+      <span class="meta">Veröffentlicht</span>
+      <ul>
+        <li>„Häuser des Jahres 2016“, Callwey</li>
+        <li>CUBE 02/17</li>
+        <li>Architekturjournal BWV</li>
+        <li>Beton- und Stahlbau 10/17</li>
+        <li>Deutsche Bauzeitung db 05/18</li>
+        <li>Architektouren 2016</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sil-bot">
+    <div class="meta"><span>300 m² Wohnfläche · 430 m² Nutzfläche</span><span>Sichtbeton · Aluminium · Eiche</span></div>
+    <h2 id="st-h">Poesie in Beton</h2>
+  </div>
+</section>
+
+<!-- BIG: heller, editorialer Projektstrom -->
+<section data-nav="projekte" class="light stream" aria-labelledby="sm-h">
+  <div class="stream-head wrap" style="padding:0">
+    <div class="meta rv" style="padding-left:var(--g)">Ausgewählte Arbeiten</div>
+    <h2 class="sec rv" id="sm-h">Neubau, Umbau, Sanierung – jedes Projekt mit eigener Antwort auf Ort und Nutzung.</h2>
+  </div>
+
+  <article class="pj v1" id="oggersheimer">
+    <figure class="rv"><div class="img"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=1600x1600:format=jpg/path/sfbadd58d1b6a0ba6/image/ib3468705c014e62e/version/1660320604/image.jpg" alt="Einfamilienhaus Oggersheimer Straße: Gartenfassade mit großflächigen, rahmenlosen Verglasungen" loading="lazy"></div></figure>
+    <div class="info rv"><span class="n">02</span><h3>Einfamilienhaus Oggersheimer Straße</h3><span class="loc">München · Neubau</span>
+      <p class="d" style="grid-column:2">Ein wandelbares Haus für jetzige und künftige Nutzungen. Die Fassade ist zum Schachbrettmuster geordnet, mit scharfen Kanten und versetzten Ebenen; innen Sichtbeton und unbehandelte Stahltreppen.</p></div>
+  </article>
+
+  <article class="pj v2" id="nymphenburg">
+    <figure class="rv"><div class="img"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=1600x1600:format=jpg/path/sfbadd58d1b6a0ba6/image/ia1c33c6df18fb7b5/version/1569588855/image.jpg" alt="Wohnung in Nymphenburg: weiße Kaminwand mit Nischen aus Stahl" loading="lazy"></div></figure>
+    <div class="info rv"><span class="n">04</span><h3>Wohnung in Nymphenburg</h3><span class="loc">München-Nymphenburg · Innenausbau</span>
+      <p class="d" style="grid-column:2">Weiße Einbaumöbel und Wandverkleidungen, schwarzes Glas, großformatiges dunkles Feinsteinzeug. Schiebetüren aus getöntem Glas wirken je nach Licht halbtransparent oder schwarz.</p></div>
+  </article>
+
+  <!-- OMA: großformatige Inszenierung mit überlagertem Projekttitel -->
+  <article class="oma" id="giesing" aria-labelledby="gi-h">
+    <div class="stage">
+      <img src="https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sfbadd58d1b6a0ba6/image/i5c5bbef887ec0d01/version/1566751199/image.jpg" alt="Wohnhausumbau Giesing: farbige Fassadenelemente auf schwarzem Holzanbau" loading="lazy">
+      <h3 class="title" id="gi-h"><span>Kaffee­mühlen</span><span>haus</span></h3>
+      <div class="tag"><b>03 — Wohnhausumbau Giesing</b>Kernsanierung und Umbau eines Zweifamilienhauses aus den 30er Jahren zu einem großzügigen Einfamilienhaus mit Einliegerwohnung oder Büro.</div>
+    </div>
+    <div class="row">
+      <figure class="c1 rv"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=1200x1200:format=jpg/path/sfbadd58d1b6a0ba6/image/i770f5f9cc7fbebf0/version/1566751204/image.jpg" alt="Wohnhausumbau Giesing: Anbau zur Gartenseite" loading="lazy"></figure>
+      <figure class="c2 rv"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=1200x1200:format=jpg/path/sfbadd58d1b6a0ba6/image/i687bd8fb648caa36/version/1566751199/image.jpg" alt="Wohnhausumbau Giesing: offener Wohnbereich mit Blick in den Garten" loading="lazy"></figure>
+      <div class="c3 rv">
+        <p class="meta muted">München-Giesing · Bauen im Bestand</p>
+        <p>Ein dreiseitiger, schwarz lasierter Anbau in Holzkonstruktion umklammert den Altbau. Zur Straße hält er sich zurück, zum Garten öffnet er sich – farbenfrohe Fassade auf schwarzem Grund.</p>
+        <p>Flexibel nutzbare Wohn- und Arbeitsbereiche. Ein Dialog von alt und neu.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="pj v3" id="pullach">
+    <figure class="rv"><div class="img"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sfbadd58d1b6a0ba6/image/ifdf7a87c33757103/version/1551295019/image.jpg" alt="Einfamilienhaus in Pullach: Treppe mit geschwungenen Wandflächen" loading="lazy"></div>
+      <div class="info"><span class="n">05</span><h3>Einfamilienhaus in Pullach</h3><span class="loc">Pullach · Wohnen</span></div></figure>
+  </article>
+
+  <div class="pair">
+    <article class="pj a" id="icking">
+      <figure class="rv"><div class="img"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=1600x1600:format=jpg/path/sfbadd58d1b6a0ba6/image/i4c38bd2a40a85a66/version/1549227375/image.jpg" alt="Wohnhausumbau Icking: Wendeltreppe mit Stäben aus Stahl" loading="lazy"></div>
+        <div class="info"><span class="n">06</span><h3>Wohnhausumbau Icking</h3><span class="loc">Icking · Bauen im Bestand</span></div></figure>
+    </article>
+    <article class="pj b" id="loft">
+      <figure class="rv"><div class="img"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=1600x1600:format=jpg/path/sfbadd58d1b6a0ba6/image/i6b054a46c5471091/version/1504963964/image.jpg" alt="Loft am Gärtnerplatz: Wohnraum mit hohen Sprossenfenstern" loading="lazy"></div>
+        <div class="info"><span class="n">07</span><h3>Loft am Gärtnerplatz</h3><span class="loc">München · Denkmalschutz</span>
+          <p class="d" style="grid-column:2">Metamorphose von Lagerhallen in einem denkmalgeschützten Rückgebäude zu einem Loft.</p></div></figure>
+    </article>
+  </div>
+
+  <article class="pj v5" id="jugendkirche">
+    <figure class="rv"><div class="img"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=1600x1600:format=jpg/path/sfbadd58d1b6a0ba6/image/if8714fc83c59dfa4/version/1562522524/image.jpg" alt="Jugendkirche Haidhausen: neuer Altarbereich im historischen Kirchenraum" loading="lazy"></div></figure>
+    <div class="info rv"><span class="n">08</span><h3>Jugendkirche Haidhausen</h3><span class="loc">München-Haidhausen · Denkmalschutz</span>
+      <p class="d" style="grid-column:2">Umbau einer denkmalgeschützten Kirche: ein neuer Altarbereich, der dem historischen Raum respektvoll antwortet. Die Rückwand lässt sich öffnen und wird zur Projektionsfläche; dazu Bühnentechnik und eine Akustik mit Sichtbeton, Recycling-Aluminiumplatten und Deckensegeln.</p>
+      <p class="d meta muted" style="grid-column:2;font-size:11px">Projektleitung als selbstständige Architektin für das Architekturbüro Drescher und Kubina</p></div>
+  </article>
+
+  <article class="pj v4" id="roecklplatz">
+    <figure class="rv"><div class="img"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=1600x1600:format=jpg/path/sfbadd58d1b6a0ba6/image/ic4f5ca1cdcb06103/version/1549286981/image.jpg" alt="Sanierung Wohnung am Röcklplatz: heller Flur mit Blick in die Räume" loading="lazy"></div>
+      <div class="info"><span class="n">09</span><h3>Sanierung Wohnung am Röcklplatz</h3><span class="loc">München · Sanierung</span></div></figure>
+    <figure class="rv" id="girotondo"><div class="img"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=1600x1600:format=jpg/path/sfbadd58d1b6a0ba6/image/i6e6ddffe5804d38b/version/1549285484/image.jpg" alt="Kindergarten Girotondo: farbige Wandfelder und Kugelleuchten" loading="lazy"></div>
+      <div class="info"><span class="n">10</span><h3>Sanierung Kindergarten Girotondo</h3><span class="loc">Kindergarten · Sanierung</span></div></figure>
+  </article>
+
+  <article class="pj v5" id="edithstein">
+    <figure class="rv" style="grid-column:7/11"><div class="img" style="aspect-ratio:3/4"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=1200x1200:format=jpg/path/sfbadd58d1b6a0ba6/image/i681986ae2517f664/version/1549275598/image.jpg" alt="Edith-Stein-Gymnasium: sanierte Fassade" loading="lazy"></div></figure>
+    <div class="info rv" style="grid-column:2/6;grid-row:1;align-self:end"><span class="n">11</span><h3>Sanierung Edith-Stein-Gymnasium</h3><span class="loc">Schule · Sanierung</span>
+      <p class="d" style="grid-column:2">Fassadensanierung 2013, Brandschutzkonzept gemeinsam mit einem Brandschutzplaner 2013–2014, Sanierungen in den Fachklassen und Sanierung von Böden 2012.</p></div>
+  </article>
+</section>
+
+<!-- Leistungen -->
+<section data-nav="" class="light" aria-labelledby="ls-h">
+  <div class="serv">
+    <div class="lead rv"><h2 class="sec" id="ls-h">Leistungen</h2><p>Planung und Begleitung von der ersten Idee bis zur Fertigstellung – für Neubauten ebenso wie für Eingriffe in bestehende und denkmalgeschützte Gebäude.</p></div>
+    <ul class="fields">
+      <li class="rv"><span class="n">A</span><h3>Neubau</h3><p>Häuser, die aus Grundstück und Nutzung entwickelt sind – vom Einfamilienhaus am Hang bis zum wandelbaren Stadthaus.</p></li>
+      <li class="rv"><span class="n">B</span><h3>Bauen im Bestand</h3><p>Umbau, Anbau und Umnutzung. Neues tritt mit dem Bestehenden in einen Dialog.</p></li>
+      <li class="rv"><span class="n">C</span><h3>Sanierung</h3><p>Von der Kernsanierung eines Wohnhauses bis zu Fassade und Brandschutz einer Schule.</p></li>
+      <li class="rv"><span class="n">D</span><h3>Denkmalschutz</h3><p>Respektvolle Eingriffe in historische Substanz – etwa im Kirchenraum oder im denkmalgeschützten Rückgebäude.</p></li>
+    </ul>
+    <div class="hoai rv">
+      <div class="meta">Alle Leistungsphasen der HOAI</div>
+      <ol>
+        <li><b>1</b>Grundlagen&shy;ermittlung</li>
+        <li><b>2</b>Vorplanung</li>
+        <li><b>3</b>Entwurfs&shy;planung</li>
+        <li><b>4</b>Genehmigungs&shy;planung</li>
+        <li><b>5</b>Ausführungs&shy;planung</li>
+        <li><b>6</b>Vorbereitung der Vergabe</li>
+        <li><b>7</b>Mitwirkung bei der Vergabe</li>
+        <li><b>8</b>Objekt&shy;überwachung</li>
+        <li><b>9</b>Objekt&shy;betreuung</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- Person -->
+<section data-nav="person" class="person" id="person" aria-labelledby="ps-h">
+  <div class="lbl meta rv">Über Uta Di Simone</div>
+  <div class="main rv">
+    <h2 class="sec" id="ps-h">Uta Di Simone</h2>
+    <p class="sub">Dipl.-Ing. (FH) · Architektin · München</p>
+    <p>Uta Di Simone führt ihr Architekturbüro für Hochbau in München. Sie bedient sich ungern eines festen Repertoires: Die Gestaltung ist jedem Bauvorhaben seine eigene – eine Antwort auf seinen Ort und die Bedürfnisse seiner Nutzer.</p>
+    <p>Ihre Expertise ist das Ergebnis mehrerer Jahrzehnte Bauerfahrung. Vor und neben eigenen Projekten arbeitete sie in Mitarbeit und Projektleitung für das Architekturbüro Drescher und Kubina – an Neubauten, Umbauten und Erweiterungen bis in Größenordnungen von Kliniken und Universitätsbauten. Die beste Referenz, sagt sie, sind zufriedene Bauherren.</p>
+  </div>
+  <aside class="rv">
+    <h3>Projektleitung &amp; Mitarbeit (Auswahl)</h3>
+    <ul>
+      <li><span>Universitäts-Zahnklinik Würzburg, Umbau und Erweiterung</span><span>LPH 5–7</span></li>
+      <li><span>Kliniken St. Elisabeth, Neuburg a. d. Donau, Neubau</span><span>Bauleitung</span></li>
+      <li><span>Verwaltungsgebäude München, Preysingstraße</span><span>Projektleitung</span></li>
+      <li><span>Büro-, Wohn- und Geschäftshaus, Leipzig</span><span>Projektleitung</span></li>
+    </ul>
+    <h3>Veröffentlichungen</h3>
+    <ul>
+      <li><span>Häuser des Jahres 2016</span><span>Callwey</span></li>
+      <li><span>CUBE</span><span>02/17</span></li>
+      <li><span>Beton- und Stahlbau</span><span>10/17</span></li>
+      <li><span>Deutsche Bauzeitung db</span><span>05/18</span></li>
+    </ul>
+  </aside>
+</section>
+
+<!-- Kontakt -->
+<section data-nav="kontakt" class="contact" id="kontakt" aria-labelledby="kt-h">
+  <h2 class="meta muted" id="kt-h">Kontakt</h2>
+  <a class="big" href="mailto:info@di-simone.de?subject=Anfrage%20Bauvorhaben">Ich freue mich, von Ihnen zu hören.</a>
+  <div class="cgrid">
+    <div><div class="meta">Büro</div>Dipl.-Ing. (FH) Uta Di Simone<br>Architekturbüro für Hochbau</div>
+    <div><div class="meta">Adresse</div>Oggersheimer Straße 20<br>81539 München<br><a class="cta" href="https://www.openstreetmap.org/search?query=Oggersheimer%20Stra%C3%9Fe%2020%2C%2081539%20M%C3%BCnchen" target="_blank" rel="noopener">Karte öffnen ↗</a></div>
+    <div><div class="meta">Telefon</div><a href="tel:+4915110020300">0151 100 20 300</a></div>
+    <div><div class="meta">E-Mail</div><a href="mailto:info@di-simone.de">info@di-simone.de</a><br><a class="cta" href="mailto:info@di-simone.de?subject=Anfrage%20Bauvorhaben">Projekt anfragen →</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <span>© Uta Di Simone · Architekturbüro für Hochbau · München · USt-ID DE223202030</span>
+  <nav aria-label="Fußnavigation">
+    <a href="#projekte">Projekte</a>
+    <a href="#arbeitsweise">Arbeitsweise</a>
+    <a href="#person">Über Uta Di Simone</a>
+    <a href="#kontakt">Kontakt</a>
+    <a href="#top">Nach oben ↑</a>
+  </nav>
+</footer>
+
+<script>
+(function(){
+  document.body.classList.remove('no-js');
+  var IMG='https://image.jimcdn.com/app/cms/image/transf/dimension=1600x1600:format=jpg/path/sfbadd58d1b6a0ba6/image/';
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Header */
+  var hd=document.querySelector('.hd'),hero=document.querySelector('.hero');
+  function onScroll(){hd.classList.toggle('solid',scrollY>hero.offsetHeight-80)}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var btn=document.querySelector('.menu-btn'),nav=document.getElementById('nav');
+  btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'Schließen':'Menü';hd.classList.add('solid')});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='Menü'}});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){btn.click();btn.focus()}});
+
+  /* Aktiver Abschnitt */
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var k=e.target.dataset.nav;links.forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+k?'true':'false')})}})},{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('main>section').forEach(function(s){so.observe(s)});
+
+  /* Hero-Wechsel */
+  var slides=[].slice.call(document.querySelectorAll('.slide')),dots=[].slice.call(document.querySelectorAll('.dots button'));
+  var cap=document.getElementById('cap'),cn=document.getElementById('cap-n'),ct=document.getElementById('cap-t'),cd=document.getElementById('cap-d');
+  var cur=0,timer;
+  function show(i){
+    slides[cur].classList.remove('on');cur=i;var s=slides[i];s.classList.add('on');
+    cn.textContent=s.dataset.n;ct.textContent=s.dataset.t;cd.textContent=s.dataset.d;cap.setAttribute('href',s.dataset.h);
+    dots.forEach(function(d,k){d.classList.remove('on');d.classList.toggle('done',k<i);d.removeAttribute('aria-current')});
+    void dots[i].offsetWidth;dots[i].classList.add('on');dots[i].setAttribute('aria-current','true');
+    clearTimeout(timer);if(!reduce)timer=setTimeout(function(){show((cur+1)%slides.length)},6500);
+  }
+  dots.forEach(function(d,k){d.addEventListener('click',function(){show(k)})});
+  show(0);
+  document.addEventListener('visibilitychange',function(){if(document.hidden)clearTimeout(timer);else show(cur)});
+
+  /* Projektindex: Filter, Suche, Vorschau */
+  var items=[].slice.call(document.querySelectorAll('#ix li[data-c]')),pills=[].slice.call(document.querySelectorAll('.pill'));
+  var q=document.getElementById('q'),count=document.getElementById('ix-count'),empty=document.getElementById('ix-empty');
+  var f='alle';
+  pills.forEach(function(p){
+    var n=p.dataset.f==='alle'?items.length:items.filter(function(li){return li.dataset.c.split(' ').indexOf(p.dataset.f)>-1}).length;
+    var s=document.createElement('sup');s.textContent=n;p.appendChild(s);
+    p.addEventListener('click',function(){f=p.dataset.f;pills.forEach(function(x){x.setAttribute('aria-pressed',x===p)});apply()});
+  });
+  q.addEventListener('input',apply);
+  function apply(){
+    var t=q.value.trim().toLowerCase(),n=0;
+    items.forEach(function(li){
+      var ok=(f==='alle'||li.dataset.c.split(' ').indexOf(f)>-1)&&(!t||(li.textContent+' '+li.dataset.s).toLowerCase().indexOf(t)>-1);
+      li.hidden=!ok;if(ok)n++;
+    });
+    empty.hidden=n>0;count.textContent=n+(n===1?' Projekt':' Projekte');
+    var first=items.filter(function(li){return !li.hidden})[0];if(first)preview(first.querySelector('a'));
+  }
+  var vi=document.getElementById('ix-img'),vt=document.getElementById('ix-t'),vl=document.getElementById('ix-l'),pend;
+  function preview(a){
+    items.forEach(function(li){li.querySelector('a').classList.toggle('act',li.querySelector('a')===a)});
+    var src=IMG+a.dataset.img+'/image.jpg';if(vi.src===src)return;
+    vt.textContent=a.querySelector('.t').textContent;vl.textContent=a.dataset.loc;
+    clearTimeout(pend);vi.style.opacity=.15;
+    pend=setTimeout(function(){var im=new Image();im.onload=function(){vi.src=src;vi.style.opacity=1};im.src=src},120);
+  }
+  items.forEach(function(li){var a=li.querySelector('a');a.addEventListener('mouseenter',function(){preview(a)});a.addEventListener('focus',function(){preview(a)})});
+  items.forEach(function(li){var im=new Image();im.src=IMG+li.querySelector('a').dataset.img+'/image.jpg'});
+  preview(items[0].querySelector('a'));
+
+  /* Einblenden */
+  var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){rv.observe(el)});
+})();
+</script>
+<!-- jht-concept -->
+<style>
+#jht-concept{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:flex;align-items:stretch;max-width:calc(100vw - 24px);font:500 12px/1.35 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:.01em;color:#efefef;background:#0b0b0b;box-shadow:0 12px 32px -12px rgba(0,0,0,.55);text-align:left}
+#jht-concept *{box-sizing:border-box}
+#jht-concept a,#jht-concept button{color:inherit;font:inherit;background:none;border:0;margin:0;cursor:pointer;text-decoration:none;border-radius:0}
+#jht-concept .jc-t{padding:9px 12px;min-width:0}
+#jht-concept .jc-t b{display:block;font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:10.5px;color:#fff}
+#jht-concept .jc-t span{display:block;color:#a6a6a6}
+#jht-concept .jc-l,#jht-concept .jc-x{display:flex;align-items:center;padding:0 12px;border-left:1px solid #2b2b2b;white-space:nowrap}
+#jht-concept .jc-l:hover,#jht-concept .jc-x:hover{background:#1f1f1f}
+#jht-concept .jc-x{font-size:15px}
+#jht-concept.is-min .jc-t span,#jht-concept.is-min .jc-l{display:none}
+#jht-concept :focus-visible{outline:2px solid #fff;outline-offset:-4px}
+
+</style>
+<div id="jht-concept" role="note" aria-label="Hinweis: Unabhängiges Redesign-Konzept">
+  <div class="jc-t"><b>Unabhängiges Redesign-Konzept</b><span>von John-Henry Thyssen – kein Auftrag von Uta Di Simone, Architekturbüro für Hochbau</span></div>
+  <a class="jc-l" href="../../work/uta-di-simone/">Zur Case Study</a>
+  <button class="jc-x" type="button" aria-expanded="true" aria-label="Hinweis verkleinern">–</button>
+</div>
+<script>(function(){var b=document.getElementById('jht-concept');if(!b)return;var x=b.querySelector('.jc-x'),s=b.querySelector('.jc-t span'),t0=s.textContent;function set(m,keep){b.classList.toggle('is-min',m);x.textContent=m?'+':'–';x.setAttribute('aria-expanded',String(!m));x.setAttribute('aria-label',m?'Hinweis aufklappen':'Hinweis verkleinern');if(keep){try{m?sessionStorage.setItem('jht-concept-min','1'):sessionStorage.setItem('jht-concept-min','0')}catch(e){}}}var st=null;try{st=sessionStorage.getItem('jht-concept-min')}catch(e){}if(st==='1')set(true);else if(st!=='0')setTimeout(function(){if(!b.matches(':hover')&&!b.contains(document.activeElement))set(true)},5000);x.addEventListener('click',function(){set(!b.classList.contains('is-min'),true)});window.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();set(false,true);s.textContent='Demo: Formulare sind hier deaktiviert – es wird nichts gesendet.';setTimeout(function(){s.textContent=t0},6000)},true)})();</script>
+<!-- /jht-concept -->
+</body>
+</html>

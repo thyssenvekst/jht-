@@ -1,0 +1,5 @@
+# Entwurf: vor dem Livegang "Disallow: /" entfernen
+User-agent: *
+Disallow: /
+
+Sitemap: https://www.pimperl.de/sitemap.xml
