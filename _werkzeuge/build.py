@@ -13,7 +13,11 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 YEAR = "2026"
 
-NAV = [("", "Home"), ("work/", "Work"), ("about/", "About"), ("services/", "Services"), ("contact/", "Contact")]
+# Projekte vorübergehend ausgeblendet: False blendet Selected Work, Work-Seite, Case Studies und
+# Demo-Links aus. Die Dateien (projects/, work/, assets/img/work/) bleiben im Projektordner erhalten.
+SHOW_WORK = False
+
+NAV = [("", "Home")] + ([("work/", "Work")] if SHOW_WORK else []) + [("about/", "About"), ("services/", "Services"), ("contact/", "Contact")]
 
 PROJECTS = [
     {
@@ -209,8 +213,14 @@ def chars(word):
 # ---------------------------------------------------------------- Startseite
 def build_home():
     p1, p2, p3 = PROJECTS
+    k = lambda n: f"{(n if SHOW_WORK else n - 1):02d}"
+    work_meta = '<p><a href="#work" data-no-pt>Selected Work ↓</a></p>' if SHOW_WORK else ""
+    work_open, work_close = ("", "") if SHOW_WORK else ("<!--WORK-->", "<!--/WORK-->")
+    hero_index_block = ""
     hero_index = "".join(
         f'<li><a href="~/work/{p["slug"]}/"><span>{p["no"]}</span>{E(p["name"])}</a></li>' for p in PROJECTS)
+    if SHOW_WORK:
+        hero_index_block = f'  <div class="hero__index"><p class="t-label">Selected Work</p><ul>{hero_index}</ul></div>\n'
     principles = [
         ("01", "Klarheit vor Effekt", "Erst Struktur und Inhalt, dann Gestaltung. Besucher sollen sofort verstehen, worum es geht und wie es weitergeht."),
         ("02", "Eine eigene Form", "Typografie, Bildsprache und Bewegung entstehen für jedes Projekt neu – nicht aus einer Vorlage."),
@@ -281,15 +291,14 @@ def build_home():
 </div>
 
 <section class="hero" aria-labelledby="name">
-  <div class="hero__meta t-label"><p>Independent Digital Designer</p><p>Webdesign und Webentwicklung</p><p><a href="#work" data-no-pt>Selected Work ↓</a></p></div>
+  <div class="hero__meta t-label"><p>Independent Digital Designer</p><p>Webdesign und Webentwicklung</p>{work_meta}</div>
   <h1 class="name" id="name" aria-label="John-Henry Thyssen"><span class="vh">John-Henry Thyssen</span><span class="nl nl-1" aria-hidden="true"><span class="ng">{chars('JOHN-')}</span><span class="ng">{chars('HENRY')}</span></span><span class="nl nl-2" aria-hidden="true">{chars('THYSSEN')}</span></h1>
   <figure class="hero__portrait portrait">{portrait()}</figure>
   <div class="hero__claim">
     <p class="claim" data-split><span>Ideen.</span> <span>Form.</span> <span>Digitale Erlebnisse.</span></p>
     <p class="hero__sub">Webdesign und Webentwicklung – von der ersten Idee bis zur fertigen Website.</p>
   </div>
-  <div class="hero__index"><p class="t-label">Selected Work</p><ul>{hero_index}</ul></div>
-</section>
+{hero_index_block}</section>
 
 <section class="sec wrap" aria-labelledby="stance-h">
   <div class="sec-head"><h2 class="sec-head__idx t-label" id="stance-h">(01) Haltung</h2><p class="sec-head__aside t-label mute">Independent</p></div>
@@ -299,16 +308,16 @@ def build_home():
   </div>
 </section>
 
-<section class="sec wrap" id="work" aria-labelledby="work-h">
+{work_open}<section class="sec wrap" id="work" aria-labelledby="work-h">
   <div class="sec-head"><p class="sec-head__idx t-label">(02)</p><p class="sec-head__aside t-label mute num">03 Konzepte</p>
     <h2 class="sec-head__title t-h2" id="work-h" data-split>Selected Work</h2></div>
   <div class="works">{works}</div>
   <p style="margin-top:clamp(64px,8vw,120px)"><a class="btn btn--line" href="~/work/">Alle Projekte <span class="arr" aria-hidden="true">→</span></a></p>
-</section>
+</section>{work_close}
 
 <div class="chapter dark" data-chapter data-header="dark">
   <section class="sec wrap" aria-labelledby="about-h">
-    <div class="sec-head"><p class="sec-head__idx t-label">(03) About</p><p class="sec-head__aside t-label mute">John-Henry Thyssen</p></div>
+    <div class="sec-head"><p class="sec-head__idx t-label">({k(3)}) About</p><p class="sec-head__aside t-label mute">John-Henry Thyssen</p></div>
     <div class="about-s__grid">
       <h2 class="about-s__head" id="about-h" data-split>Ein Ansprechpartner – von der Idee bis zur veröffentlichten Website.</h2>
       <div class="about-s__text" data-reveal>
@@ -319,18 +328,20 @@ def build_home():
     </div>
   </section>
   <section class="sec wrap" style="padding-top:0" aria-labelledby="svc-h">
-    <div class="sec-head"><h2 class="sec-head__idx t-label" id="svc-h">(04) Leistungen</h2><p class="sec-head__aside t-label mute">Aus einer Hand</p></div>
+    <div class="sec-head"><h2 class="sec-head__idx t-label" id="svc-h">({k(4)}) Leistungen</h2><p class="sec-head__aside t-label mute">Aus einer Hand</p></div>
     {svc_rows}
     <div class="svc__note"><p data-reveal>Auf Wunsch betreue ich Ihre Website auch nach dem Launch. Feste Pakete oder Pauschalpreise gibt es nicht – jedes Angebot entsteht nach einem ersten Gespräch und passt zu Ihrem Vorhaben.</p><div data-reveal><a class="lnk" href="~/services/">Mehr zu den Leistungen <span class="arr" aria-hidden="true">→</span></a></div></div>
   </section>
   <section class="sec wrap" style="padding-top:0" aria-labelledby="proc-h">
-    <div class="sec-head"><p class="sec-head__idx t-label">(05)</p><p class="sec-head__aside t-label mute">Vier Schritte</p><h2 class="sec-head__title t-h2" id="proc-h" data-split>Arbeitsweise</h2></div>
+    <div class="sec-head"><p class="sec-head__idx t-label">({k(5)})</p><p class="sec-head__aside t-label mute">Vier Schritte</p><h2 class="sec-head__title t-h2" id="proc-h" data-split>Arbeitsweise</h2></div>
     {steps_html}
   </section>
 </div>
 
-{close_section('(06) Kontakt')}
+{close_section('(' + k(6) + ') Kontakt')}
 """
+    if not SHOW_WORK:
+        body = re.sub(r"<!--WORK-->.*?<!--/WORK-->\n?", "", body, flags=re.S)
     page("index.html", "John-Henry Thyssen – Independent Digital Designer",
          "John-Henry Thyssen, Independent Digital Designer. Individuelles Webdesign und Webentwicklung – von der ersten Idee bis zur fertigen Website.",
          body, current="", intro=True, cls="home")
@@ -661,13 +672,15 @@ def build_misc():
 
 if __name__ == "__main__":
     build_home()
-    build_work()
-    for i in range(len(PROJECTS)):
-        build_case(i)
+    if SHOW_WORK:
+        build_work()
+        for i in range(len(PROJECTS)):
+            build_case(i)
     build_about()
     build_services()
     build_contact()
     build_legal()
-    build_demos()
+    if SHOW_WORK:
+        build_demos()
     build_misc()
     print("fertig")
