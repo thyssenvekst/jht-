@@ -40,9 +40,8 @@ In den Kopien ergänzt `build.py` auf jeder Seite:
 ## Offene Platzhalter
 
 1. **Porträt** – Platzhalter in Hero und About (`portrait()` in `build.py`). Foto im Hochformat 4:5 als `<img>` einsetzen.
-2. **E-Mail-Adresse** – „Adresse folgt“ im Kontaktabschluss und auf `/contact/`.
-3. **Kontaktformular** – nicht angebunden; zeigt beim Absenden ehrlich „Nicht gesendet“. Für echten Versand einen Formular-Dienst oder ein Skript beim Hoster anbinden.
-4. **Impressum und Datenschutz** – nur Gliederung mit Platzhaltern, keine rechtlichen Angaben.
+2. **Kontaktformular** – nicht angebunden; zeigt beim Absenden ehrlich „Nicht gesendet“. Für echten Versand einen Formular-Dienst oder ein Skript beim Hoster anbinden.
+3. **Impressum und Datenschutz** – nur Gliederung mit Platzhaltern, keine rechtlichen Angaben.
 
 ## Vor der Veröffentlichung
 
@@ -50,7 +49,7 @@ In den Kopien ergänzt `build.py` auf jeder Seite:
 2. **Rechte an Texten und Bildern der drei Unternehmen** prüfen: Case Studies und Demos zeigen Inhalte aus deren öffentlichen Websites. Die Konzepte sind klar als unabhängig gekennzeichnet, ersetzen aber keine Freigabe.
 3. **Uta Di Simone:** Die Demo lädt ihre Fotos weiterhin von `image.jimcdn.com` (wie der Originalentwurf). Für eine Veröffentlichung ohne Fremdserver die Bilder lokal ablegen und in der Datenschutzerklärung berücksichtigen.
 4. Hosting mit HTTPS; 404-Seite beim Hoster auf `/404.html` setzen. Beim Hochladen `_werkzeuge/` und diese `README.md` weglassen.
-5. Impressum, Datenschutz, E-Mail und Formularversand ergänzen.
+5. Impressum, Datenschutz und Formularversand ergänzen.
 
 ## Prüfung (29.11.2026)
 

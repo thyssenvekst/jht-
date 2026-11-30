@@ -85,6 +85,11 @@ PROJECTS = [
 
 E = html.escape
 
+MAIL = "thyssen@get-vekst.de"
+MAIL_LINK = f'<a class="mail" href="mailto:{MAIL}">{MAIL}</a>'
+# Pfeil nach rechts oben als Zeichnung (das Zeichen U+2197 wird auf iOS als Emoji dargestellt)
+NE = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 15.5 15.5 4.5M6.5 4.5h9v9"/></svg>'
+
 HEAD_SCRIPT = """<script>(function(d){var c=d.classList;c.add('js');var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches;if(m)c.add('motion');try{if(sessionStorage.getItem('jht-pt')){if(m)c.add('pt-in');else sessionStorage.removeItem('jht-pt')}else if(m&&d.hasAttribute('data-intro')&&!sessionStorage.getItem('jht-intro')){c.add('intro-on')}}catch(e){}setTimeout(function(){if(!window.JHT){c.remove('motion','intro-on','pt-in')}},3000)})(document.documentElement);</script>"""
 
 
@@ -127,7 +132,7 @@ def header(current):
 </header>
 <div class="mnav" id="mnav">
   <nav aria-label="Hauptnavigation mobil"><ol>{''.join(mlinks)}</ol></nav>
-  <div class="mnav__foot t-label"><span>Independent Digital Designer</span><span>Webdesign · Webentwicklung</span></div>
+  <div class="mnav__foot t-label"><span>Independent Digital Designer</span>{MAIL_LINK}</div>
 </div>"""
 
 
@@ -135,7 +140,7 @@ def footer():
     nav = "".join(f'<li><a href="~/{h}">{l}</a></li>' for h, l in NAV)
     return f"""<footer class="ft" data-header="dark">
   <div class="ft__grid">
-    <div class="ft__id"><b>John-Henry Thyssen</b><span>Independent Digital Designer · Webdesign und Webentwicklung</span></div>
+    <div class="ft__id"><b>John-Henry Thyssen</b><span>Independent Digital Designer · Webdesign und Webentwicklung</span>{MAIL_LINK}</div>
     <nav class="ft__nav" aria-label="Fußnavigation"><ul>{nav}</ul></nav>
     <ul class="ft__legal"><li><a href="~/impressum/">Impressum</a></li><li><a href="~/datenschutz/">Datenschutz</a></li><li><a href="#top" data-no-pt>Nach oben ↑</a></li></ul>
   </div>
@@ -147,10 +152,10 @@ def footer():
 def close_section(idx="Kontakt"):
     return f"""<section class="close wrap" aria-labelledby="close-h">
   <div class="sec-head"><p class="sec-head__idx t-label">{idx}</p><p class="sec-head__aside t-label mute">Erstgespräch</p></div>
-  <h2 class="close__title" id="close-h"><a href="~/contact/"><span data-split>Neues Projekt?</span><span class="arr" aria-hidden="true">↗</span></a></h2>
+  <h2 class="close__title" id="close-h"><a href="~/contact/"><span data-split>Neues</span> <span class="nw"><span data-split>Projekt?</span><span class="arr" aria-hidden="true">{NE}</span></span></a></h2>
   <div class="close__grid">
     <p class="t-lead" data-reveal>Erzählen Sie mir von Ihrem Vorhaben. Das erste Gespräch ist unverbindlich.</p>
-    <div class="close__mail" data-reveal><span class="t-label">E-Mail</span><span class="ph">Adresse folgt</span></div>
+    <div class="close__mail" data-reveal><span class="t-label">E-Mail</span>{MAIL_LINK}</div>
     <div class="close__cta" data-reveal><a class="btn" href="~/contact/">Projekt anfragen <span class="arr" aria-hidden="true">→</span></a></div>
   </div>
 </section>"""
@@ -218,7 +223,7 @@ def build_home():
         <span class="wk__no">{p['no']}</span>
         <h3 class="wk__title"><a href="~/work/{p['slug']}/">{E(p['name'])}</a></h3>
         <p class="wk__meta">{E(p['short'])}<br><span class="tag">Unabhängiges Redesign-Konzept</span></p>
-        <p class="wk__links"><a class="lnk" href="~/work/{p['slug']}/">Case Study <span class="arr" aria-hidden="true">→</span></a><a class="lnk" href="~/projects/{p['slug']}/" target="_blank" rel="noopener" data-cursor="open">Website ansehen <span class="arr arr--ne" aria-hidden="true">↗</span><span class="vh"> (öffnet in neuem Tab)</span></a></p>
+        <p class="wk__links"><a class="lnk" href="~/work/{p['slug']}/">Case Study <span class="arr" aria-hidden="true">→</span></a><a class="lnk" href="~/projects/{p['slug']}/" target="_blank" rel="noopener" data-cursor="open">Website ansehen <span class="arr arr--ne" aria-hidden="true">{NE}</span><span class="vh"> (öffnet in neuem Tab)</span></a></p>
       </div>"""
 
     works = f"""
@@ -361,7 +366,7 @@ def build_work():
         <p>{E(p['sector'])}, {E(p['place'])}</p>
         <p style="margin-top:12px">{E(p['teaser'])}</p>
         <span class="tag">Unabhängiges Redesign-Konzept</span>
-        <p class="plate__links"><a class="lnk" href="~/work/{p['slug']}/">Case Study <span class="arr" aria-hidden="true">→</span></a><a class="lnk" href="~/projects/{p['slug']}/" target="_blank" rel="noopener" data-cursor="open">Website ansehen <span class="arr arr--ne" aria-hidden="true">↗</span><span class="vh"> (öffnet in neuem Tab)</span></a></p>
+        <p class="plate__links"><a class="lnk" href="~/work/{p['slug']}/">Case Study <span class="arr" aria-hidden="true">→</span></a><a class="lnk" href="~/projects/{p['slug']}/" target="_blank" rel="noopener" data-cursor="open">Website ansehen <span class="arr arr--ne" aria-hidden="true">{NE}</span><span class="vh"> (öffnet in neuem Tab)</span></a></p>
       </div>
     </article>""" for p in PROJECTS)
     body = f"""
@@ -402,7 +407,7 @@ def build_case(i):
       <dt>Status</dt><dd>Unabhängiges Redesign-Konzept, {YEAR}</dd>
     </dl>
     <div class="cs-head__intro" data-reveal><p class="t-lead">{E(p['lead'])}</p><p>{E(p['intro'])}</p></div>
-    <p class="cs-head__cta" data-reveal><a class="btn" href="~/projects/{p['slug']}/" target="_blank" rel="noopener" data-cursor="open">Website ansehen <span class="arr arr--ne" aria-hidden="true">↗</span><span class="vh"> (öffnet in neuem Tab)</span></a><a class="lnk" href="#ideen" data-no-pt>Gestaltungsideen <span class="arr" aria-hidden="true">↓</span></a></p>
+    <p class="cs-head__cta" data-reveal><a class="btn" href="~/projects/{p['slug']}/" target="_blank" rel="noopener" data-cursor="open">Website ansehen <span class="arr arr--ne" aria-hidden="true">{NE}</span><span class="vh"> (öffnet in neuem Tab)</span></a><a class="lnk" href="#ideen" data-no-pt>Gestaltungsideen <span class="arr" aria-hidden="true">↓</span></a></p>
   </div>
 </header>
 <div class="cs-hero"><div class="stage" data-stage>{hero_img(p, 'Startseite des Konzepts für ' + p['name'] + ', Desktop', lazy=False, sizes='100vw')}</div></div>
@@ -426,7 +431,7 @@ def build_case(i):
 </section>
 <section class="cs-cta" aria-label="Website ansehen">
   <div class="cs-cta__in"><p class="t-small">Die vollständige Website läuft als Demo. Sie öffnet sich in einem neuen Tab und ist dort als Konzept gekennzeichnet.</p>
-  <a class="big" href="~/projects/{p['slug']}/" target="_blank" rel="noopener" data-cursor="open">Website ansehen<span class="arr" aria-hidden="true">↗</span><span class="vh"> (öffnet in neuem Tab)</span></a></div>
+  <a class="big" href="~/projects/{p['slug']}/" target="_blank" rel="noopener" data-cursor="open">Website ansehen<span class="arr" aria-hidden="true">{NE}</span><span class="vh"> (öffnet in neuem Tab)</span></a></div>
 </section>
 </article>
 <a class="next" href="~/work/{nxt['slug']}/" data-cursor="view" data-cursor-label="Next" data-header="dark">
@@ -521,13 +526,13 @@ def build_contact():
 <section class="contact" aria-label="Kontakt">
   <div class="contact__aside" data-reveal>
     <dl>
-      <div><dt class="t-label">E-Mail</dt><dd><span class="ph">Adresse folgt</span></dd></div>
+      <div><dt class="t-label">E-Mail</dt><dd>{MAIL_LINK}</dd></div>
       <div><dt class="t-label">Erstgespräch</dt><dd>Unverbindlich</dd></div>
       <div><dt class="t-label">Leistungen</dt><dd>Web Design · Web Development</dd></div>
     </dl>
   </div>
   <form class="form" id="anfrage" novalidate aria-describedby="form-notice" data-reveal>
-    <p class="form__notice" id="form-notice"><span class="tag">Platzhalter</span><span><b>Das Formular ist noch nicht angebunden.</b> Nachrichten werden derzeit nicht übermittelt. Bis dahin erreichen Sie mich per E-Mail – die Adresse wird hier in Kürze ergänzt.</span></p>
+    <p class="form__notice" id="form-notice"><span class="tag">Platzhalter</span><span><b>Das Formular ist noch nicht angebunden.</b> Nachrichten werden derzeit nicht übermittelt. Bis dahin erreichen Sie mich direkt per E-Mail an {MAIL_LINK}.</span></p>
     <div class="form__grid">
       <div class="field" data-required="Bitte Ihren Namen angeben."><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required><span class="err" aria-live="polite"></span></div>
       <div class="field" data-required="Bitte Ihre E-Mail-Adresse angeben."><label for="f-mail">E-Mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required><span class="err" aria-live="polite"></span></div>
@@ -559,7 +564,7 @@ def build_legal():
   <h2>Angaben gemäß § 5 DDG</h2>
   <p><span class="ph">Vor- und Nachname</span><br><span class="ph">Straße und Hausnummer</span><br><span class="ph">PLZ und Ort</span></p>
   <h2>Kontakt</h2>
-  <p>E-Mail: <span class="ph">Adresse folgt</span><br>Telefon: <span class="ph">optional</span></p>
+  <p>E-Mail: <a class="mail" href="mailto:thyssen@get-vekst.de">thyssen@get-vekst.de</a><br>Telefon: <span class="ph">optional</span></p>
   <h2>Umsatzsteuer</h2>
   <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a UStG: <span class="ph">falls vorhanden</span></p>
   <h2>Verantwortlich für den Inhalt</h2>

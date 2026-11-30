@@ -76,6 +76,12 @@ ul,ol{list-style:none}
 .btn--line::before{background:var(--ink)}
 .btn--line:hover{color:var(--bg)}
 .tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:6px 9px 5px;background:var(--ink);color:var(--bg);font-stretch:94%;white-space:nowrap}
+.ico{display:inline-block;width:.8em;height:.8em;vertical-align:-.08em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square;overflow:visible}
+.mail{white-space:nowrap;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:2px;transition:background-size .6s var(--ease)}
+.mail:hover{background-size:0 1px;background-position:100% 100%}
+.close__mail .mail{font-size:clamp(18px,1.6vw,22px)}
+.ft__id .mail{display:inline-block;margin-top:16px;font-size:15px}
+.mnav__foot .mail{text-transform:none;letter-spacing:.02em;font-size:13px;color:#efefef}
 .ph{display:inline;border-bottom:1px dashed currentColor;padding-bottom:1px}
 .ph::after{content:"Platzhalter";display:inline-block;vertical-align:middle;margin-left:10px;line-height:1.2;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 6px 2px;border:1px solid currentColor;opacity:.7}
 
@@ -324,9 +330,11 @@ a.svc__row:hover .svc__title,a.svc__row:focus-visible .svc__title{font-stretch:9
 /* ---------- Kontaktabschluss ---------- */
 .close{padding-block:var(--sec) clamp(56px,7vw,96px)}
 .close__title{display:block;font-size:clamp(64px,15.5vw,264px);line-height:.8;font-weight:760;font-stretch:76%;letter-spacing:-.035em;text-transform:uppercase;margin-top:clamp(28px,4vw,56px)}
-.close__title a{display:inline-flex;align-items:flex-start;gap:.06em;transition:font-stretch 1s var(--ease)}
+.close__title a{display:inline-block;transition:font-stretch 1s var(--ease)}
 .close__title a:hover,.close__title a:focus-visible{font-stretch:96%}
-.close__title .arr{display:inline-block;font-size:.42em;font-stretch:100%;font-weight:400;margin-top:.12em;transition:transform .7s var(--ease)}
+.close__title .nw{white-space:nowrap}
+.close__title .arr{display:inline-block;margin-left:.1em;transition:transform .7s var(--ease)}
+.close__title .ico{width:.6em;height:.6em;vertical-align:baseline;stroke-width:2.4}
 .close__title a:hover .arr{transform:translate(.08em,-.08em)}
 .close__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);margin-top:clamp(40px,5vw,80px);align-items:end}
 .close__grid .t-lead{grid-column:1/6}
