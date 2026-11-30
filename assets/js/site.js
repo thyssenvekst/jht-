@@ -166,9 +166,12 @@
       });
       var status = $("#form-status");
       if (firstBad) { status.hidden = true; firstBad.focus(); return; }
+      // Kein Server: E-Mail-Programm mit vorausgefüllter Nachricht öffnen
+      var val = function (id) { return ($(id).value || "").trim(); };
+      var body = "Name: " + val("#f-name") + "\nE-Mail: " + val("#f-mail") + "\n\n" + val("#f-msg");
+      window.location.href = "mailto:info@jht-webdesign.com?subject=" + encodeURIComponent("Website-Anfrage über jht-webdesign.com") + "&body=" + encodeURIComponent(body);
       status.hidden = false;
-      status.textContent = "Nicht gesendet: Der Formularversand ist noch nicht eingerichtet. Ihre Eingaben bleiben auf dieser Seite erhalten, es wurde nichts übertragen. Bitte schreiben Sie mir direkt an info@jht-webdesign.com.";
-      status.focus();
+      status.textContent = "Ihr E-Mail-Programm wird geöffnet. Bitte senden Sie die vorbereitete Nachricht dort ab. Falls sich nichts öffnet, schreiben Sie direkt an info@jht-webdesign.com.";
     });
   }
 

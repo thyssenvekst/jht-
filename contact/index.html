@@ -39,23 +39,19 @@
   <div class="contact__aside" data-reveal>
     <dl>
       <div><dt class="t-label">E-Mail</dt><dd><a class="mail" href="mailto:info@jht-webdesign.com">info@jht-webdesign.com</a></dd></div>
+      <div><dt class="t-label">WhatsApp</dt><dd><a class="btn btn--line" href="https://wa.me/4915120271857" target="_blank" rel="noopener" data-cursor="open">WhatsApp <span class="arr arr--ne" aria-hidden="true"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 15.5 15.5 4.5M6.5 4.5h9v9"/></svg></span><span class="vh"> (öffnet in neuem Tab)</span></a></dd></div>
       <div><dt class="t-label">Standort</dt><dd>München – persönliche Treffen möglich</dd></div>
       <div><dt class="t-label">Erstgespräch</dt><dd>Unverbindlich</dd></div>
       <div><dt class="t-label">Leistungen</dt><dd>Web Design · Web Development · SEO</dd></div>
     </dl>
   </div>
-  <form class="form" id="anfrage" novalidate aria-describedby="form-notice" data-reveal>
-    <p class="form__notice" id="form-notice"><span class="tag">Platzhalter</span><span><b>Das Formular ist noch nicht angebunden.</b> Nachrichten werden derzeit nicht übermittelt. Bis dahin erreichen Sie mich direkt per E-Mail an <a class="mail" href="mailto:info@jht-webdesign.com">info@jht-webdesign.com</a>.</span></p>
+  <form class="form" id="anfrage" novalidate data-reveal>
     <div class="form__grid">
       <div class="field" data-required="Bitte Ihren Namen angeben."><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required><span class="err" aria-live="polite"></span></div>
       <div class="field" data-required="Bitte Ihre E-Mail-Adresse angeben."><label for="f-mail">E-Mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required><span class="err" aria-live="polite"></span></div>
-      <div class="field"><label for="f-firma">Unternehmen <small>optional</small></label><input id="f-firma" name="unternehmen" type="text" autocomplete="organization"></div>
-      <div class="field"><label for="f-web">Bestehende Website <small>optional</small></label><input id="f-web" name="website" type="url" inputmode="url" placeholder="https://"></div>
-      <div class="field field--full"><fieldset><legend>Art des Projekts <small>optional</small></legend><div class="chips"><label class="chip"><input type="radio" name="art" value="Neue Website"><span>Neue Website</span></label><label class="chip"><input type="radio" name="art" value="Redesign"><span>Redesign</span></label><label class="chip"><input type="radio" name="art" value="Umsetzung eines Entwurfs"><span>Umsetzung eines Entwurfs</span></label><label class="chip"><input type="radio" name="art" value="Noch offen"><span>Noch offen</span></label></div></fieldset></div>
-      <div class="field field--full"><label for="f-zeit">Zeitrahmen <small>optional</small></label><select id="f-zeit" name="zeitrahmen"><option value="">Bitte wählen</option><option>So bald wie möglich</option><option>In den nächsten drei Monaten</option><option>Später / noch offen</option></select></div>
-      <div class="field field--full" data-required="Bitte beschreiben Sie kurz Ihr Vorhaben."><label for="f-msg">Ihr Vorhaben</label><textarea id="f-msg" name="nachricht" rows="5" required></textarea><span class="err" aria-live="polite"></span></div>
+      <div class="field field--full" data-required="Bitte schreiben Sie eine Nachricht."><label for="f-msg">Nachricht</label><textarea id="f-msg" name="nachricht" rows="5" required></textarea><span class="err" aria-live="polite"></span></div>
     </div>
-    <div class="form__foot"><p>Hinweise zum Umgang mit Ihren Angaben finden Sie in der <a class="lnk" href="../datenschutz/" style="font-size:inherit;letter-spacing:0;text-transform:none;font-weight:500;padding:0">Datenschutzerklärung</a>.</p><button class="btn" type="submit">Anfrage senden <span class="arr" aria-hidden="true">→</span></button></div>
+    <div class="form__foot"><p>Beim Senden öffnet sich Ihr E-Mail-Programm mit einer vorausgefüllten Nachricht. Es wird nichts über einen Server übertragen. Mehr in der <a class="lnk" href="../datenschutz/" style="font-size:inherit;letter-spacing:0;text-transform:none;font-weight:500;padding:0">Datenschutzerklärung</a>.</p><button class="btn" type="submit">Nachricht senden <span class="arr" aria-hidden="true">→</span></button></div>
     <p class="form__status" id="form-status" role="status" tabindex="-1" hidden></p>
   </form>
 </section>

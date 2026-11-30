@@ -589,8 +589,6 @@ def build_services():
 
 # ---------------------------------------------------------------- Contact
 def build_contact():
-    chips = "".join(f'<label class="chip"><input type="radio" name="art" value="{E(x)}"><span>{E(x)}</span></label>'
-                    for x in ["Neue Website", "Redesign", "Umsetzung eines Entwurfs", "Noch offen"])
     body = f"""
 <section class="ph-head" aria-labelledby="ph-h">
   <div class="ph-head__meta t-label"><span>Contact</span><span>Erstgespräch in München</span></div>
@@ -601,23 +599,19 @@ def build_contact():
   <div class="contact__aside" data-reveal>
     <dl>
       <div><dt class="t-label">E-Mail</dt><dd>{MAIL_LINK}</dd></div>
+      <div><dt class="t-label">WhatsApp</dt><dd><a class="btn btn--line" href="https://wa.me/4915120271857" target="_blank" rel="noopener" data-cursor="open">WhatsApp <span class="arr arr--ne" aria-hidden="true">{NE}</span><span class="vh"> (öffnet in neuem Tab)</span></a></dd></div>
       <div><dt class="t-label">Standort</dt><dd>München – persönliche Treffen möglich</dd></div>
       <div><dt class="t-label">Erstgespräch</dt><dd>Unverbindlich</dd></div>
       <div><dt class="t-label">Leistungen</dt><dd>Web Design · Web Development · SEO</dd></div>
     </dl>
   </div>
-  <form class="form" id="anfrage" novalidate aria-describedby="form-notice" data-reveal>
-    <p class="form__notice" id="form-notice"><span class="tag">Platzhalter</span><span><b>Das Formular ist noch nicht angebunden.</b> Nachrichten werden derzeit nicht übermittelt. Bis dahin erreichen Sie mich direkt per E-Mail an {MAIL_LINK}.</span></p>
+  <form class="form" id="anfrage" novalidate data-reveal>
     <div class="form__grid">
       <div class="field" data-required="Bitte Ihren Namen angeben."><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required><span class="err" aria-live="polite"></span></div>
       <div class="field" data-required="Bitte Ihre E-Mail-Adresse angeben."><label for="f-mail">E-Mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required><span class="err" aria-live="polite"></span></div>
-      <div class="field"><label for="f-firma">Unternehmen <small>optional</small></label><input id="f-firma" name="unternehmen" type="text" autocomplete="organization"></div>
-      <div class="field"><label for="f-web">Bestehende Website <small>optional</small></label><input id="f-web" name="website" type="url" inputmode="url" placeholder="https://"></div>
-      <div class="field field--full"><fieldset><legend>Art des Projekts <small>optional</small></legend><div class="chips">{chips}</div></fieldset></div>
-      <div class="field field--full"><label for="f-zeit">Zeitrahmen <small>optional</small></label><select id="f-zeit" name="zeitrahmen"><option value="">Bitte wählen</option><option>So bald wie möglich</option><option>In den nächsten drei Monaten</option><option>Später / noch offen</option></select></div>
-      <div class="field field--full" data-required="Bitte beschreiben Sie kurz Ihr Vorhaben."><label for="f-msg">Ihr Vorhaben</label><textarea id="f-msg" name="nachricht" rows="5" required></textarea><span class="err" aria-live="polite"></span></div>
+      <div class="field field--full" data-required="Bitte schreiben Sie eine Nachricht."><label for="f-msg">Nachricht</label><textarea id="f-msg" name="nachricht" rows="5" required></textarea><span class="err" aria-live="polite"></span></div>
     </div>
-    <div class="form__foot"><p>Hinweise zum Umgang mit Ihren Angaben finden Sie in der <a class="lnk" href="~/datenschutz/" style="font-size:inherit;letter-spacing:0;text-transform:none;font-weight:500;padding:0">Datenschutzerklärung</a>.</p><button class="btn" type="submit">Anfrage senden <span class="arr" aria-hidden="true">→</span></button></div>
+    <div class="form__foot"><p>Beim Senden öffnet sich Ihr E-Mail-Programm mit einer vorausgefüllten Nachricht. Es wird nichts über einen Server übertragen. Mehr in der <a class="lnk" href="~/datenschutz/" style="font-size:inherit;letter-spacing:0;text-transform:none;font-weight:500;padding:0">Datenschutzerklärung</a>.</p><button class="btn" type="submit">Nachricht senden <span class="arr" aria-hidden="true">→</span></button></div>
     <p class="form__status" id="form-status" role="status" tabindex="-1" hidden></p>
   </form>
 </section>
@@ -688,7 +682,7 @@ def build_legal():
   <p>Weitere Informationen: <a class="mail" href="https://www.whatsapp.com/legal/privacy-policy-eea"{ext}>Datenschutzrichtlinie von WhatsApp</a>.</p>
 
   <h2>9. Formular auf der Kontaktseite</h2>
-  <p>Das Formular auf der Kontaktseite ist nicht angebunden. Eingaben bleiben in Ihrem Browser und werden weder an mich noch an Dritte übertragen.</p>
+  <p>Das Formular auf der Kontaktseite sendet keine Daten an einen Server. Beim Absenden öffnet sich Ihr E-Mail-Programm mit einer vorausgefüllten Nachricht; erst wenn Sie diese E-Mail selbst abschicken, erhalte ich Ihre Angaben (siehe Abschnitt 7).</p>
 
   <h2>10. Externe Links</h2>
   <p>Diese Website verlinkt auf andere Websites, etwa auf Referenzprojekte. Erst wenn Sie einen solchen Link anklicken, wird die fremde Website aufgerufen; für die Datenverarbeitung dort ist der jeweilige Betreiber verantwortlich.</p>
