@@ -281,11 +281,10 @@
       var done = false;
       var finish = function () {
         if (done) return; done = true;
-        store.set("jht-intro", "1");
         itl.kill();
         gsap.to(intro, { yPercent: -100, duration: .8, ease: "expo.inOut", onComplete: function () { doc.classList.remove("intro-on"); gsap.set(intro, { clearProps: "all" }); } });
         playHero(.3);
-        window.removeEventListener("keydown", skip); intro.removeEventListener("click", skip); window.removeEventListener("wheel", skip);
+        window.removeEventListener("keydown", skip); intro.removeEventListener("click", skip); window.removeEventListener("wheel", skip); window.removeEventListener("touchstart", skip);
       };
       var skip = function () { finish(); };
       var itl = gsap.timeline({ onComplete: finish })
@@ -293,7 +292,7 @@
         .to(".intro__sub", { opacity: 1, duration: .35 }, "-=.25")
         .to(".intro__mono", { fontStretch: "118%", duration: .6, ease: "expo.inOut" }, "+=.05")
         .to({}, { duration: .15 });
-      window.addEventListener("keydown", skip); intro.addEventListener("click", skip); window.addEventListener("wheel", skip, { passive: true });
+      window.addEventListener("keydown", skip); intro.addEventListener("click", skip); window.addEventListener("wheel", skip, { passive: true }); window.addEventListener("touchstart", skip, { passive: true });
       setTimeout(finish, 4500); // Sicherheitsnetz, falls das Intro hängt
     } else {
       gsap.set(chars, { yPercent: 105 });

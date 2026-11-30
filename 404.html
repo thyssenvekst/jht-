@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
-<script>(function(d){var c=d.classList;c.add('js');var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches;if(m)c.add('motion');try{if(sessionStorage.getItem('jht-pt')){if(m)c.add('pt-in');else sessionStorage.removeItem('jht-pt')}else if(m&&d.hasAttribute('data-intro')&&!sessionStorage.getItem('jht-intro')){c.add('intro-on')}}catch(e){}setTimeout(function(){if(!window.JHT){c.remove('motion','intro-on','pt-in')}},3000)})(document.documentElement);</script>
+<script>(function(d){var c=d.classList;c.add('js');var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches;if(m)c.add('motion');var h=m&&d.hasAttribute('data-intro');if(h)c.add('intro-on');try{if(sessionStorage.getItem('jht-pt')){if(m&&!h)c.add('pt-in');else sessionStorage.removeItem('jht-pt')}}catch(e){}setTimeout(function(){if(!window.JHT){c.remove('motion','intro-on','pt-in')}},3000)})(document.documentElement);</script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
