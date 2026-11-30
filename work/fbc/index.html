@@ -15,7 +15,7 @@
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/site.css">
-<script>(function(d){var c=d.classList;c.add('js');var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches;if(m)c.add('motion');var h=m&&d.hasAttribute('data-intro');if(h)c.add('intro-on');try{if(sessionStorage.getItem('jht-pt')){if(m&&!h)c.add('pt-in');else sessionStorage.removeItem('jht-pt')}}catch(e){}setTimeout(function(){if(!window.JHT){c.remove('motion','intro-on','pt-in')}},3000)})(document.documentElement);</script>
+<script>(function(d){var c=d.classList;c.add('js');var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches;if(m)c.add('motion');var f=null;try{f=sessionStorage.getItem('jht-pt')}catch(x){}var h=false;if(m&&d.hasAttribute('data-intro')){var P=window.performance||{},ne=P.getEntriesByType?P.getEntriesByType('navigation')[0]:null,t=ne?ne.type:(P.navigation&&P.navigation.type===1?'reload':P.navigation&&P.navigation.type===2?'back_forward':'navigate'),l=document.querySelector('link[rel=home]'),r=document.referrer||'';h=t==='reload'||(t==='navigate'&&!f&&!(l&&r.indexOf(l.href)===0))}if(h)c.add('intro-on');if(f){if(m&&!h)c.add('pt-in');else try{sessionStorage.removeItem('jht-pt')}catch(x){}}setTimeout(function(){if(!window.JHT){c.remove('motion','intro-on','pt-in')}},3000)})(document.documentElement);</script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>

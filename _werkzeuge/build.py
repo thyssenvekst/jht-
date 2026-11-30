@@ -90,7 +90,7 @@ MAIL_LINK = f'<a class="mail" href="mailto:{MAIL}">{MAIL}</a>'
 # Pfeil nach rechts oben als Zeichnung (das Zeichen U+2197 wird auf iOS als Emoji dargestellt)
 NE = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 15.5 15.5 4.5M6.5 4.5h9v9"/></svg>'
 
-HEAD_SCRIPT = """<script>(function(d){var c=d.classList;c.add('js');var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches;if(m)c.add('motion');var h=m&&d.hasAttribute('data-intro');if(h)c.add('intro-on');try{if(sessionStorage.getItem('jht-pt')){if(m&&!h)c.add('pt-in');else sessionStorage.removeItem('jht-pt')}}catch(e){}setTimeout(function(){if(!window.JHT){c.remove('motion','intro-on','pt-in')}},3000)})(document.documentElement);</script>"""
+HEAD_SCRIPT = """<script>(function(d){var c=d.classList;c.add('js');var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches;if(m)c.add('motion');var f=null;try{f=sessionStorage.getItem('jht-pt')}catch(x){}var h=false;if(m&&d.hasAttribute('data-intro')){var P=window.performance||{},ne=P.getEntriesByType?P.getEntriesByType('navigation')[0]:null,t=ne?ne.type:(P.navigation&&P.navigation.type===1?'reload':P.navigation&&P.navigation.type===2?'back_forward':'navigate'),l=document.querySelector('link[rel=home]'),r=document.referrer||'';h=t==='reload'||(t==='navigate'&&!f&&!(l&&r.indexOf(l.href)===0))}if(h)c.add('intro-on');if(f){if(m&&!h)c.add('pt-in');else try{sessionStorage.removeItem('jht-pt')}catch(x){}}setTimeout(function(){if(!window.JHT){c.remove('motion','intro-on','pt-in')}},3000)})(document.documentElement);</script>"""
 
 
 def img(src, alt, w, h, cls="", lazy=True, srcset=None, sizes=None, attrs=""):

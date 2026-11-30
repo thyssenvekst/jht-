@@ -15,7 +15,7 @@ Dann `http://localhost:8000` öffnen. (Seiten verlinken Ordner wie `work/`, desh
 
 | Pfad | Inhalt |
 |---|---|
-| `/` | Intro (bei jedem Laden der Startseite, überspringbar per Klick, Taste, Scrollen oder Wischen), Hero mit Name und Porträt-Platzhalter, Haltung, Selected Work, About, Leistungen, Arbeitsweise, Kontakt |
+| `/` | Intro (beim ersten Aufruf und beim Neuladen der Startseite, nicht bei Navigation innerhalb der Website; überspringbar per Klick, Taste, Scrollen oder Wischen), Hero mit Name und Porträt-Platzhalter, Haltung, Selected Work, About, Leistungen, Arbeitsweise, Kontakt |
 | `/work/` | Projektindex mit Bildvorschau am Cursor, Projekttafeln |
 | `/work/fbc/`, `/work/pimperl/`, `/work/uta-di-simone/` | Case Studies (gleiches Grundlayout) |
 | `/about/`, `/services/`, `/contact/` | Über mich, Leistungen mit Ablauf, Kontakt mit Formular (Platzhalter) |
