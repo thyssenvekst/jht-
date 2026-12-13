@@ -4,6 +4,7 @@
 projects/
 work/*
 !work/neomentric/
+!work/actiself/
 assets/img/work/fbc-*
 assets/img/work/pimperl-*
 assets/img/work/uta-*

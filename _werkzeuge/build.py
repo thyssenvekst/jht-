@@ -36,7 +36,33 @@ NEO = {
     "views": {"s1": "Startseite – Expertise", "s2": "Startseite – Services", "s3": "Startseite – Arbeitsweise",
               "mobile": "Startseite, Smartphone", "full": "Startseite, vollständiger Verlauf"},
     "full_h": 5146,
+    "client": "neomentric, München", "pages": "Rund 30 Seiten", "tech": "HTML, CSS, wenig JavaScript", "domain": "neomentric.com",
+    "title": "Neomentric – Referenz – John-Henry Thyssen, Webdesign München",
+    "desc": "Referenz Neomentric: neue Website für ein Münchner Team für Training und Coaching – schlank umgesetzt, mobil optimiert, mit SEO-Grundlagen. Online unter neomentric.com.",
 }
+
+# Zweite echte Referenz (Fakten aus dem Build actiself-neu-28 und der Live-Seite, Stand 13.12.2026)
+ACTI = {
+    "slug": "actiself", "img": "actiself", "no": "02", "name": "actiself", "url": "https://actiself.com/",
+    "sector": "App für mentale Gesundheit", "place": "", "short": "Gesundheits-App · Website in drei Sprachen",
+    "lead": "Die Website zur App actiself, die bei Stress und Überlastung unterstützt – mit 42 Übungen in sechs Wochen, entwickelt mit Fachleuten des Max-Planck-Instituts für Psychiatrie. Die Website ist fertig und unter actiself.com online.",
+    "intro": "Die Seite erklärt das Programm, zeigt echte Ansichten der App, stellt die zugrunde liegende Studie vor und führt in vier Schritten zum Start – mit direktem Weg in den App Store.",
+    "ideas": [
+        ("Klare Erzählung", "Die Startseite führt Schritt für Schritt: vom Thema Stress über die vier Bereiche und das Sechs-Wochen-Programm bis zur Studie und zum Start in vier Schritten."),
+        ("Ruhige Gestaltung", "Schibsted Grotesk und Source Serif 4, großzügige Fotografie und ein Wechsel aus hellen und dunklen Flächen."),
+        ("Die App im Mittelpunkt", "Originalansichten zeigen, wie actiself auf dem iPhone aussieht. Der Weg in den App Store ist über die Navigation jederzeit erreichbar."),
+        ("Drei Sprachen", "Deutsch, Englisch und Französisch mit eigenen Seiten und hreflang-Verweisen für Suchmaschinen."),
+        ("Schlanke Technik", "Statisches HTML und CSS, rund 11 KB JavaScript, Schriften auf dem eigenen Server und kein Tracking."),
+        ("SEO-Grundlagen", "Eigene Seitentitel und Beschreibungen, strukturierte Daten, Sitemap, robots.txt und llms.txt."),
+    ],
+    "views": {"s1": "Startseite – Vier Bereiche", "s2": "Startseite – Studie", "s3": "Startseite – Programm",
+              "mobile": "Startseite, Smartphone", "full": "Startseite, vollständiger Verlauf"},
+    "full_h": 5200,
+    "client": "actiself", "pages": "Rund 20 Seiten in Deutsch, Englisch und Französisch", "tech": "HTML, CSS, wenig JavaScript", "domain": "actiself.com",
+    "title": "actiself – Referenz – John-Henry Thyssen, Webdesign München",
+    "desc": "Referenz actiself: Website zur App für mentale Gesundheit, in drei Sprachen, schlank umgesetzt, mobil optimiert, mit SEO-Grundlagen. Online unter actiself.com.",
+}
+REFS = [NEO, ACTI]
 
 PROJECTS = [
     {
@@ -231,7 +257,7 @@ def chars(word):
 
 # ---------------------------------------------------------------- Startseite
 def build_home():
-    p = NEO
+    p, a = NEO, ACTI
     local = [
         ("01", "Vor Ort in München", "Ich arbeite in München und kenne die Region und ihre Unternehmen. Wenn Sie möchten, treffen wir uns persönlich – bei Ihnen oder in der Stadt."),
         ("02", "Ein direkter Ansprechpartner", "Keine Agentur mit wechselnden Zuständigen, kein Ticketsystem. Sie sprechen von Anfang bis Ende mit mir."),
@@ -240,7 +266,8 @@ def build_home():
     pr_local = "".join(f'<li data-reveal><span class="t-label">{n}</span><h3>{t}</h3><p>{d}</p></li>' for n, t, d in local)
     pr_promise = "".join(f'<li data-reveal><span class="t-label">{n}</span><h3>{t}</h3><p>{d}</p></li>' for n, t, d, _ in PROMISE)
 
-    hero_index_block = f'  <div class="hero__index"><p class="t-label">Referenz</p><ul><li><a href="~/work/{p["slug"]}/"><span>{p["no"]}</span>{E(p["name"])}</a></li></ul></div>\n'
+    ref_items = "".join(f'<li><a href="~/work/{r["slug"]}/"><span>{r["no"]}</span>{E(r["name"])}</a></li>' for r in REFS)
+    hero_index_block = f'  <div class="hero__index"><p class="t-label">Referenzen</p><ul>{ref_items}</ul></div>\n'
 
     work = f"""
     <article class="wk wk--stage" aria-labelledby="wk1">
@@ -253,6 +280,21 @@ def build_home():
         <h3 class="wk__title" id="wk1"><a href="~/work/{p['slug']}/">{E(p['name'])}</a></h3>
         <p class="wk__meta">{E(p['short'])}<br><span class="tag">Abgeschlossenes Projekt</span></p>
         <p class="wk__links"><a class="lnk" href="~/work/{p['slug']}/">Case Study <span class="arr" aria-hidden="true">→</span></a><a class="lnk" href="{p['url']}" target="_blank" rel="noopener" data-cursor="open">neomentric.com <span class="arr arr--ne" aria-hidden="true">{NE}</span><span class="vh"> (öffnet in neuem Tab)</span></a></p>
+      </div>
+    </article>
+    <article class="wk wk--scroll" aria-labelledby="wk2">
+      <div class="wk__body">
+        <a class="wk__media" href="~/work/{a['slug']}/" data-cursor="view" tabindex="-1" aria-hidden="true">
+          <div class="win"><div class="win__bar"><span>{a['domain']}</span><span>Live</span></div>
+          <div class="win__view">{img(a['img'] + '-full-1100.jpg', 'Startseite von actiself.com im Verlauf', 1100, a['full_h'], attrs=' data-scrollpage')}</div></div>
+        </a>
+        <figure class="wk__detail" data-speed="10"><div class="detail">{img(a['img'] + '-s1-1600.jpg', a['views']['s1'], 1600, 1000)}</div><figcaption class="t-label mute">{E(a['views']['s1'])}</figcaption></figure>
+      </div>
+      <div class="wk__cap">
+        <span class="wk__no">{a['no']}</span>
+        <h3 class="wk__title" id="wk2"><a href="~/work/{a['slug']}/">{E(a['name'])}</a></h3>
+        <p class="wk__meta">{E(a['short'])}<br><span class="tag">Abgeschlossenes Projekt</span></p>
+        <p class="wk__links"><a class="lnk" href="~/work/{a['slug']}/">Case Study <span class="arr" aria-hidden="true">→</span></a><a class="lnk" href="{a['url']}" target="_blank" rel="noopener" data-cursor="open">{a['domain']} <span class="arr arr--ne" aria-hidden="true">{NE}</span><span class="vh"> (öffnet in neuem Tab)</span></a></p>
       </div>
     </article>"""
 
@@ -294,7 +336,7 @@ def build_home():
 </section>
 
 <section class="sec wrap" id="work" style="padding-top:0" aria-labelledby="work-h">
-  <div class="sec-head"><p class="sec-head__idx t-label">(03) Referenz</p><p class="sec-head__aside t-label mute">Online seit {YEAR}</p>
+  <div class="sec-head"><p class="sec-head__idx t-label">(03) Referenzen</p><p class="sec-head__aside t-label mute num">02 Projekte, online</p>
     <h2 class="sec-head__title t-h2" id="work-h" data-split>Selected Work</h2></div>
   <div class="works">{work}</div>
 </section>
@@ -464,8 +506,7 @@ def build_case(i):
          body, current="work/")
 
 
-def build_neomentric():
-    p = NEO
+def build_ref(p, nxt):
     k = p["img"]
     v = p["views"]
     ext = ' target="_blank" rel="noopener" data-cursor="open"'
@@ -478,18 +519,18 @@ def build_neomentric():
   <h1 class="cs-head__title" data-split>{E(p['name'])}</h1>
   <div class="cs-head__grid">
     <dl class="facts" data-reveal>
-      <dt>Kunde</dt><dd>neomentric, {E(p['place'])}</dd>
+      <dt>Kunde</dt><dd>{E(p['client'])}</dd>
       <dt>Branche</dt><dd>{E(p['sector'])}</dd>
-      <dt>Umfang</dt><dd>Rund 30 Seiten</dd>
-      <dt>Technik</dt><dd>HTML, CSS, wenig JavaScript</dd>
+      <dt>Umfang</dt><dd>{E(p['pages'])}</dd>
+      <dt>Technik</dt><dd>{E(p['tech'])}</dd>
       <dt>Status</dt><dd>Abgeschlossen, online seit {YEAR}</dd>
-      <dt>Website</dt><dd><a class="mail" href="{p['url']}"{ext}>neomentric.com</a></dd>
+      <dt>Website</dt><dd><a class="mail" href="{p['url']}"{ext}>{p['domain']}</a></dd>
     </dl>
     <div class="cs-head__intro" data-reveal><p class="t-lead">{E(p['lead'])}</p><p>{E(p['intro'])}</p></div>
     <p class="cs-head__cta" data-reveal><a class="btn" href="{p['url']}"{ext}>Website ansehen <span class="arr arr--ne" aria-hidden="true">{NE}</span>{vh}</a><a class="lnk" href="#umsetzung" data-no-pt>Umsetzung <span class="arr" aria-hidden="true">↓</span></a></p>
   </div>
 </header>
-<div class="cs-hero"><div class="stage" data-stage>{hero_img(p, 'Startseite von neomentric.com, Desktop', lazy=False, sizes='100vw')}</div></div>
+<div class="cs-hero"><div class="stage" data-stage>{hero_img(p, 'Startseite von ' + p['domain'] + ', Desktop', lazy=False, sizes='100vw')}</div></div>
 <section class="ideas" id="umsetzung" aria-labelledby="ideas-h">
   <div class="sec-head"><p class="sec-head__idx t-label">Design und Technik</p><p class="sec-head__aside t-label mute num">{len(p['ideas']):02d} Punkte</p><h2 class="sec-head__title t-h2" id="ideas-h" data-split>Umsetzung</h2></div>
   <ol>{ideas}</ol>
@@ -500,7 +541,7 @@ def build_neomentric():
     <figure class="vfig" data-speed="8"><div class="phone">{img(k + '-mobile-600.jpg', v['mobile'], 600, 1298)}</div><figcaption><span>{E(v['mobile'])}</span></figcaption></figure>
   </div>
   <div class="vrow vrow--b">
-    <figure class="vfig"><div class="win"><div class="win__bar"><span>neomentric.com</span><span>Live</span></div><div class="win__view">{img(k + '-full-1100.jpg', v['full'], 1100, p['full_h'], attrs=' data-scrollpage')}</div></div><figcaption><span>{E(v['full'])}</span><span>Bewegt sich mit dem Scrollen</span></figcaption></figure>
+    <figure class="vfig"><div class="win"><div class="win__bar"><span>{p['domain']}</span><span>Live</span></div><div class="win__view">{img(k + '-full-1100.jpg', v['full'], 1100, p['full_h'], attrs=' data-scrollpage')}</div></div><figcaption><span>{E(v['full'])}</span><span>Bewegt sich mit dem Scrollen</span></figcaption></figure>
   </div>
   <div class="vrow vrow--c">
     <figure class="vfig" data-reveal><div class="detail">{img(k + '-s2-1600.jpg', v['s2'], 1600, 1000)}</div><figcaption><span>{E(v['s2'])}</span><span>Desktop</span></figcaption></figure>
@@ -509,14 +550,17 @@ def build_neomentric():
 </section>
 <section class="cs-cta" aria-label="Website ansehen">
   <div class="cs-cta__in"><p class="t-small">Die Website ist online. Sie öffnet sich in einem neuen Tab. Alle Screenshots auf dieser Seite zeigen die veröffentlichte Website unverändert.</p>
-  <a class="big" href="{p['url']}"{ext}>neomentric.com<span class="arr" aria-hidden="true">{NE}</span>{vh}</a></div>
+  <a class="big" href="{p['url']}"{ext}>{p['domain']}<span class="arr" aria-hidden="true">{NE}</span>{vh}</a></div>
 </section>
 </article>
+<a class="next" href="~/work/{nxt['slug']}/" data-cursor="view" data-cursor-label="Next" data-header="dark">
+  <span class="next__label t-label"><span>Nächstes Projekt</span><span>{nxt['no']} / {len(REFS):02d}</span></span>
+  <span class="next__name">{E(nxt['name'])}</span>
+  <span class="next__img" aria-hidden="true">{img(nxt['img'] + '-hero-1000.jpg', '', 1000, 625)}</span>
+</a>
 {close_section()}
 """
-    page(f"work/{p['slug']}/index.html", "Neomentric – Referenz – John-Henry Thyssen, Webdesign München",
-         "Referenz Neomentric: neue Website für ein Münchner Team für Training und Coaching – schlank umgesetzt, mobil optimiert, mit SEO-Grundlagen. Online unter neomentric.com.",
-         body, current=NAV[1][0])
+    page(f"work/{p['slug']}/index.html", p["title"], p["desc"], body, current=NAV[1][0])
 
 
 # ---------------------------------------------------------------- About
@@ -762,7 +806,8 @@ def build_misc():
 
 if __name__ == "__main__":
     build_home()
-    build_neomentric()
+    for i, r in enumerate(REFS):
+        build_ref(r, REFS[(i + 1) % len(REFS)])
     if SHOW_WORK:
         build_work()
         for i in range(len(PROJECTS)):
